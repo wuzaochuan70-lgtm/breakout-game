@@ -119,6 +119,7 @@
       touch-action: none;
       cursor: crosshair;
       border-radius: 0.75rem;
+      background: transparent;
     }
 
     .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -313,7 +314,7 @@
         </div>
       </header>
 
-      <div id="canvas-wrapper" class="relative flex-1 min-h-0 w-full rounded-xl overflow-hidden border border-sky-400/30 bg-slate-950/35">
+      <div id="canvas-wrapper" class="relative flex-1 min-h-0 w-full rounded-xl overflow-hidden border border-sky-400/30 bg-transparent">
         <canvas id="game-canvas"></canvas>
         <div id="canvas-hint" class="hidden launch-hint absolute bottom-[22%] left-1/2 -translate-x-1/2 w-[90%] max-w-xs text-center px-3 py-2 rounded-xl bg-slate-950/80 border border-sky-400/50 text-sky-100 text-xs sm:text-sm font-bold pointer-events-none shadow-lg">
           画面をタップして、スワイプした方向に球を発射してください
@@ -839,6 +840,7 @@
 
       let saveData = loadSaveData();
       let bgHomeUrl = null, bgGameUrl = null, isTestPlay = false;
+      let activeScreenName = 'home';
 
       function persistSave() {
         try { localStorage.setItem(SAVE_KEY, JSON.stringify(saveData)); } catch (e) {}
@@ -857,19 +859,24 @@
       syncEditorUnlocksFromProgress();
 
       function applyBackgroundForScreen(screenName) {
+        const targetScreen = screenName || activeScreenName;
         const bgEl = document.getElementById('cosmic-bg');
         const ovEl = document.getElementById('cosmic-overlay');
-        if (screenName === 'game') {
+        if (targetScreen === 'game') {
           const fit = saveData.settings.bgGameFit || 'cover';
           const dim = (saveData.settings.bgGameDim ?? 68) / 100;
-          bgEl.style.backgroundImage = bgGameUrl ? `url('${bgGameUrl}')` : `url('1000022465.png')`;
+          const imgUrl = bgGameUrl || '1000022465.png';
+          bgEl.style.backgroundImage = `url("${imgUrl}")`;
           bgEl.style.backgroundSize = fit === 'center' ? 'auto' : fit;
+          bgEl.style.backgroundPosition = 'center center';
           ovEl.style.background = `rgba(4, 9, 24, ${dim})`;
         } else {
           const fit = saveData.settings.bgHomeFit || 'cover';
           const dim = (saveData.settings.bgHomeDim ?? 60) / 100;
-          bgEl.style.backgroundImage = bgHomeUrl ? `url('${bgHomeUrl}')` : `url('1000022465.png')`;
+          const imgUrl = bgHomeUrl || '1000022465.png';
+          bgEl.style.backgroundImage = `url("${imgUrl}")`;
           bgEl.style.backgroundSize = fit === 'center' ? 'auto' : fit;
+          bgEl.style.backgroundPosition = 'center center';
           ovEl.style.background = `rgba(4, 9, 24, ${dim})`;
         }
       }
@@ -1240,7 +1247,6 @@
         c.fillStyle = grad;
         c.fill();
 
-        // 鉄板の斜め光沢バンド
         c.save();
         c.clip();
         const sheen = c.createLinearGradient(x, y, x, y + rect.h * 0.65);
@@ -1249,7 +1255,6 @@
         c.fillStyle = sheen;
         c.fillRect(x, y, rect.w, rect.h * 0.55);
 
-        // 四隅のリベット
         const pad = Math.max(4, Math.min(rect.w, rect.h) * 0.16);
         const rv = Math.max(1.4, Math.min(rect.w, rect.h) * 0.06);
         const rivets = [
@@ -1300,7 +1305,6 @@
 
         for (let i = 0; i < stages; i++) {
           const pts = paths[i];
-          // 影（暗い亀裂の芯）
           c.beginPath();
           c.moveTo(pts[0][0], pts[0][1]);
           for (let j = 1; j < pts.length; j++) c.lineTo(pts[j][0], pts[j][1]);
@@ -1308,7 +1312,6 @@
           c.lineWidth = 2.2;
           c.stroke();
 
-          // 破断面の明るい縁
           c.beginPath();
           c.moveTo(pts[0][0] + 0.9, pts[0][1] + 0.9);
           for (let j = 1; j < pts.length; j++) c.lineTo(pts[j][0] + 0.9, pts[j][1] + 0.9);
@@ -1336,12 +1339,10 @@
             ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.stroke();
           }
 
-          // ダメージ時のヒビ描画
           if (b.type !== 'bomb' && (b.maxHp || 1) > 1) {
             drawCrackLines(ctx, rect, b);
           }
 
-          // 被弾フラッシュ
           if (b.hitFlash > 0) {
             drawRoundedRect(ctx, x, y, rect.w, rect.h, b.shape === 'diamond' ? 4 : 5);
             ctx.fillStyle = `rgba(255, 255, 255, ${b.hitFlash * 0.45})`;
@@ -1454,6 +1455,7 @@
       window.addEventListener('resize', resizeCanvas);
 
       function showScreen(name) {
+        activeScreenName = name;
         document.getElementById('screen-home').classList.toggle('hidden', name !== 'home');
         document.getElementById('screen-game').classList.toggle('hidden', name !== 'game');
         document.getElementById('screen-editor').classList.toggle('hidden', name !== 'editor');
@@ -1613,7 +1615,11 @@
 
       document.querySelectorAll('[data-close-modal]').forEach(btn => btn.addEventListener('click', () => {
         audio.play('ui'); closeAllModals();
-        if (!document.getElementById('screen-game').classList.contains('hidden')) { mode = 'playing'; lastFrameTime = performance.now(); }
+        applyBackgroundForScreen(activeScreenName);
+        if (activeScreenName === 'game') {
+          resizeCanvas();
+          if (mode === 'paused') { mode = 'playing'; lastFrameTime = performance.now(); }
+        }
       }));
 
       document.getElementById('btn-home-start').onclick = () => {
@@ -1713,13 +1719,13 @@
         reader.readAsDataURL(file);
       }
       document.getElementById('input-bg-home').onchange = (e) => handleBgUpload(e.target.files[0], BG_HOME_KEY, (url) => { bgHomeUrl = url; saveData.settings.hasHomeBg = true; applyBackgroundForScreen('home'); });
-      document.getElementById('input-bg-game').onchange = (e) => handleBgUpload(e.target.files[0], BG_GAME_KEY, (url) => { bgGameUrl = url; saveData.settings.hasGameBg = true; });
+      document.getElementById('input-bg-game').onchange = (e) => handleBgUpload(e.target.files[0], BG_GAME_KEY, (url) => { bgGameUrl = url; saveData.settings.hasGameBg = true; applyBackgroundForScreen('game'); renderGame(); });
       document.getElementById('btn-bg-home-reset').onclick = async () => { await clearAssetFromDB(BG_HOME_KEY); bgHomeUrl = null; saveData.settings.hasHomeBg = false; persistSave(); applyBackgroundForScreen('home'); showToast('ホーム背景を初期に戻しました'); };
-      document.getElementById('btn-bg-game-reset').onclick = async () => { await clearAssetFromDB(BG_GAME_KEY); bgGameUrl = null; saveData.settings.hasGameBg = false; persistSave(); showToast('ゲーム背景を初期に戻しました'); };
+      document.getElementById('btn-bg-game-reset').onclick = async () => { await clearAssetFromDB(BG_GAME_KEY); bgGameUrl = null; saveData.settings.hasGameBg = false; persistSave(); applyBackgroundForScreen('game'); renderGame(); showToast('ゲーム背景を初期に戻しました'); };
       document.getElementById('bg-home-fit').onchange = (e) => { saveData.settings.bgHomeFit = e.target.value; persistSave(); applyBackgroundForScreen('home'); };
       document.getElementById('bg-home-dim').oninput = (e) => { saveData.settings.bgHomeDim = Number(e.target.value); persistSave(); applyBackgroundForScreen('home'); };
-      document.getElementById('bg-game-fit').onchange = (e) => { saveData.settings.bgGameFit = e.target.value; persistSave(); };
-      document.getElementById('bg-game-dim').oninput = (e) => { saveData.settings.bgGameDim = Number(e.target.value); persistSave(); };
+      document.getElementById('bg-game-fit').onchange = (e) => { saveData.settings.bgGameFit = e.target.value; persistSave(); applyBackgroundForScreen('game'); };
+      document.getElementById('bg-game-dim').oninput = (e) => { saveData.settings.bgGameDim = Number(e.target.value); persistSave(); applyBackgroundForScreen('game'); };
 
       document.getElementById('setting-sfx-enabled').onchange = (e) => { saveData.settings.sfxEnabled = e.target.checked; persistSave(); };
       document.getElementById('setting-sfx-volume').oninput = (e) => { const v = Number(e.target.value); saveData.settings.sfxVolume = v / 100; document.getElementById('setting-sfx-volume-label').textContent = `${v}%`; persistSave(); };
