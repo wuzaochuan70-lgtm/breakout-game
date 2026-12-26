@@ -7,7 +7,6 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
-    /* Base styling & Cosmic background with graceful fallback */
     :root {
       --bg-overlay: rgba(5, 10, 28, 0.62);
       --glass-bg: rgba(12, 20, 44, 0.78);
@@ -36,7 +35,6 @@
         linear-gradient(180deg, #030712 0%, #091533 65%, #0e2a5c 100%);
     }
 
-    /* Uploaded cosmic background image layer */
     #cosmic-bg {
       position: fixed;
       inset: 0;
@@ -67,7 +65,6 @@
       justify-content: center;
     }
 
-    /* Glassmorphism panels */
     .glass-panel {
       background: var(--glass-bg);
       backdrop-filter: blur(12px);
@@ -76,7 +73,6 @@
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
-    /* Game Buttons */
     .btn-game {
       background: linear-gradient(180deg, rgba(30, 58, 118, 0.92) 0%, rgba(15, 32, 72, 0.95) 100%);
       border: 1px solid rgba(125, 211, 252, 0.42);
@@ -102,7 +98,6 @@
       border: 1px solid rgba(167, 243, 208, 0.5);
     }
 
-    /* Portrait-only game frame */
     .game-shell-portrait {
       width: 100%;
       max-width: 480px;
@@ -112,7 +107,6 @@
       flex-direction: column;
     }
 
-    /* Canvas styling */
     #game-canvas {
       display: block;
       width: 100%;
@@ -122,12 +116,10 @@
       border-radius: 0.75rem;
     }
 
-    /* Custom Scrollbar for modals */
     .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
     .custom-scroll::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.4); border-radius: 4px; }
     .custom-scroll::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.5); border-radius: 4px; }
 
-    /* Toast notification */
     #toast-container {
       position: fixed;
       top: 14px;
@@ -158,7 +150,6 @@
       100% { opacity: 0; transform: translateY(-8px); }
     }
 
-    /* Subtle pulse for launch instruction */
     @keyframes softPulse {
       0%, 100% { opacity: 0.85; transform: translate(-50%, 0) scale(1); }
       50% { opacity: 1; transform: translate(-50%, -2px) scale(1.02); }
@@ -169,14 +160,10 @@
   </style>
 </head>
 <body>
-  <!-- Cosmic Background Image Layer -->
   <div id="cosmic-bg"></div>
   <div id="cosmic-overlay"></div>
-
-  <!-- Toast Container -->
   <div id="toast-container"></div>
 
-  <!-- Main App Root -->
   <div id="app-root" class="p-2 sm:p-3">
 
     <!-- ================= HOME SCREEN ================= -->
@@ -192,7 +179,6 @@
         <p class="text-xs sm:text-sm text-sky-100/80 mt-1">ブロック崩し</p>
       </div>
 
-      <!-- Player Mini Status -->
       <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-900/60 border border-slate-700/60 text-xs sm:text-sm">
         <div class="flex items-center gap-2 min-w-0">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
@@ -204,7 +190,6 @@
         </div>
       </div>
 
-      <!-- Resume Banner (Shown when mid-stage save exists) -->
       <div id="home-resume-banner" class="hidden rounded-xl bg-amber-500/20 border border-amber-400/50 p-3 flex flex-col gap-2">
         <div class="text-xs font-bold text-amber-200 flex items-center justify-between">
           <span>中断中のセーブデータがあります</span>
@@ -216,7 +201,6 @@
         </div>
       </div>
 
-      <!-- Primary Home Buttons -->
       <div class="grid grid-cols-1 gap-2.5">
         <button id="btn-home-start" class="btn-primary rounded-xl py-3.5 text-base font-black text-white tracking-wide flex items-center justify-center gap-2">
           <span>▶</span> ゲーム開始
@@ -226,12 +210,14 @@
         </button>
       </div>
 
-      <!-- Secondary Home Buttons -->
       <div class="grid grid-cols-2 gap-2.5">
+        <button id="btn-home-editor" class="btn-game rounded-xl py-2.5 text-xs sm:text-sm font-bold text-emerald-200">🛠 ステージ作成</button>
+        <button id="btn-home-custom-stages" class="btn-game rounded-xl py-2.5 text-xs sm:text-sm font-bold text-purple-200">📚 自作ステージ</button>
+        <button id="btn-home-bg-settings" class="btn-game rounded-xl py-2.5 text-xs sm:text-sm font-bold text-cyan-200">🖼 背景設定</button>
         <button id="btn-home-settings" class="btn-game rounded-xl py-2.5 text-xs sm:text-sm font-bold text-slate-100">⚙ 編成・設定</button>
         <button id="btn-home-profile" class="btn-game rounded-xl py-2.5 text-xs sm:text-sm font-bold text-slate-100">👤 プレイヤー情報</button>
         <button id="btn-home-ranking" class="btn-game rounded-xl py-2.5 text-xs sm:text-sm font-bold text-slate-100">🏆 ランキング</button>
-        <button id="btn-home-save" class="btn-game rounded-xl py-2.5 text-xs sm:text-sm font-bold text-slate-100">💾 セーブデータ</button>
+        <button id="btn-home-save" class="btn-game rounded-xl py-2.5 text-xs sm:text-sm font-bold text-slate-100 col-span-2">💾 セーブデータ管理</button>
       </div>
       <button id="btn-home-help" class="btn-game rounded-xl py-2.5 text-xs sm:text-sm font-bold text-sky-200">📖 操作説明</button>
 
@@ -240,9 +226,73 @@
       </div>
     </section>
 
+    <!-- ================= STAGE EDITOR SCREEN ================= -->
+    <section id="screen-editor" class="hidden game-shell-portrait glass-panel rounded-2xl p-2.5 sm:p-3 gap-2 overflow-hidden">
+      <header class="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-700/70">
+        <div class="min-w-0">
+          <h2 class="text-sm sm:text-base font-black text-emerald-200 truncate">ステージエディター</h2>
+          <p class="text-[10px] text-slate-300 truncate">マスをタップして配置／選択ツールで削除・変更</p>
+        </div>
+        <button id="btn-editor-back-home" class="btn-game rounded-lg px-2.5 py-1.5 text-xs font-bold shrink-0">ホームへ</button>
+      </header>
+
+      <div class="grid grid-cols-12 gap-1.5 text-xs">
+        <input id="editor-stage-name" type="text" maxlength="20" placeholder="ステージ名" class="col-span-6 px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-600 text-white font-bold">
+        <select id="editor-cols" class="col-span-3 px-1.5 py-1.5 rounded-lg bg-slate-950 border border-slate-600 text-white font-bold">
+          <option value="5">5列</option>
+          <option value="6">6列</option>
+          <option value="7" selected>7列</option>
+          <option value="8">8列</option>
+        </select>
+        <button id="btn-editor-new" class="col-span-3 btn-game rounded-lg py-1.5 text-[11px] font-bold text-sky-200">新規</button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+        <button data-editor-tool="normal" class="editor-tool-btn btn-primary rounded-lg px-2.5 py-1.5 font-bold">通常</button>
+        <button data-editor-tool="hard" class="editor-tool-btn btn-game rounded-lg px-2.5 py-1.5 font-bold">硬い</button>
+        <button data-editor-tool="bomb" class="editor-tool-btn btn-game rounded-lg px-2.5 py-1.5 font-bold">爆弾</button>
+        <button data-editor-tool="erase" class="editor-tool-btn btn-game rounded-lg px-2.5 py-1.5 font-bold text-rose-200">削除</button>
+        <input id="editor-color-picker" type="color" value="#38bdf8" class="w-8 h-7 rounded bg-transparent border border-slate-600 cursor-pointer">
+        <select id="editor-hp-select" class="px-1.5 py-1 rounded bg-slate-950 border border-slate-600 text-white text-[11px]">
+          <option value="2">HP2</option>
+          <option value="3" selected>HP3</option>
+          <option value="4">HP4</option>
+          <option value="5">HP5</option>
+        </select>
+      </div>
+
+      <div class="rounded-xl bg-slate-950/65 border border-slate-700/70 p-2 space-y-1.5 text-[10px] sm:text-[11px]">
+        <div class="flex items-center justify-between font-bold text-sky-200">
+          <span>アイテム出現確率 (%) ※合計100%以下</span>
+          <span id="editor-rate-sum" class="text-emerald-300">合計 8%</span>
+        </div>
+        <div class="grid grid-cols-5 gap-1">
+          <label class="flex flex-col text-center">拡大<input id="rate-expand" type="number" min="0" max="100" value="2" class="w-full px-1 py-0.5 rounded bg-slate-900 border border-slate-700 text-center text-white"></label>
+          <label class="flex flex-col text-center">縮小<input id="rate-shrink" type="number" min="0" max="100" value="1" class="w-full px-1 py-0.5 rounded bg-slate-900 border border-slate-700 text-center text-white"></label>
+          <label class="flex flex-col text-center">2倍<input id="rate-speed2" type="number" min="0" max="100" value="1" class="w-full px-1 py-0.5 rounded bg-slate-900 border border-slate-700 text-center text-white"></label>
+          <label class="flex flex-col text-center">4倍<input id="rate-speed4" type="number" min="0" max="100" value="1" class="w-full px-1 py-0.5 rounded bg-slate-900 border border-slate-700 text-center text-white"></label>
+          <label class="flex flex-col text-center text-amber-300">★<input id="rate-star" type="number" min="0" max="100" value="3" class="w-full px-1 py-0.5 rounded bg-slate-900 border border-slate-700 text-center text-white"></label>
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-0.5">
+          <label class="flex items-center gap-1 text-amber-200">★秒数<input id="editor-star-duration" type="number" min="3" max="30" value="10" class="w-11 px-1 py-0.5 rounded bg-slate-900 border border-slate-700 text-center text-white"></label>
+          <label class="flex items-center gap-1"><input id="editor-public" type="checkbox" class="accent-sky-400">公開設定</label>
+          <button id="btn-editor-open-list" class="btn-game rounded px-2 py-0.5 text-[10px] font-bold">一覧/複製/削除</button>
+        </div>
+      </div>
+
+      <div class="flex-1 min-h-0 overflow-hidden flex flex-col justify-center bg-slate-950/50 rounded-xl border border-sky-400/30 p-2 touch-none">
+        <div id="editor-grid" class="grid gap-1 w-full h-full max-h-[340px] content-center"></div>
+      </div>
+
+      <footer class="grid grid-cols-3 gap-2">
+        <button id="btn-editor-test" class="btn-game rounded-xl py-2.5 text-xs font-bold text-amber-200">▶ テストプレイ</button>
+        <button id="btn-editor-save" class="btn-success rounded-xl py-2.5 text-xs font-bold text-white">💾 保存</button>
+        <button id="btn-editor-reset" class="btn-danger rounded-xl py-2.5 text-xs font-bold text-white">↺ リセット</button>
+      </footer>
+    </section>
+
     <!-- ================= GAMEPLAY SCREEN ================= -->
     <section id="screen-game" class="hidden game-shell-portrait glass-panel rounded-2xl p-2 sm:p-3 gap-2">
-      <!-- Top HUD -->
       <header class="flex flex-wrap items-center justify-between gap-1.5 px-2 py-1.5 rounded-xl bg-slate-950/65 border border-slate-700/60 text-xs">
         <div class="flex items-center gap-2">
           <span id="hud-stage" class="px-2 py-0.5 rounded-md bg-sky-500/25 border border-sky-400/40 font-black text-sky-200">1-1</span>
@@ -252,24 +302,19 @@
           <span class="text-slate-300">残 <strong id="hud-blocks" class="text-emerald-300 tabular-nums">48</strong></span>
           <span class="text-slate-300">時間 <strong id="hud-time" class="text-amber-200 tabular-nums">00:00</strong></span>
         </div>
-        <!-- Star condition badges -->
         <div class="w-full flex items-center justify-between text-[10px] sm:text-[11px] pt-1 border-t border-slate-800/80 text-slate-300">
           <span id="hud-star-status" class="text-amber-300 font-bold">目標: ★★★ アイテム不使用クリア</span>
           <div id="hud-active-effects" class="flex items-center gap-1.5"></div>
         </div>
       </header>
 
-      <!-- Canvas Area -->
       <div id="canvas-wrapper" class="relative flex-1 min-h-0 w-full rounded-xl overflow-hidden border border-sky-400/30 bg-slate-950/35">
         <canvas id="game-canvas"></canvas>
-
-        <!-- Launch / Miss floating instruction -->
         <div id="canvas-hint" class="hidden launch-hint absolute bottom-[22%] left-1/2 -translate-x-1/2 w-[90%] max-w-xs text-center px-3 py-2 rounded-xl bg-slate-950/80 border border-sky-400/50 text-sky-100 text-xs sm:text-sm font-bold pointer-events-none shadow-lg">
           画面をタップして、スワイプした方向に球を発射してください
         </div>
       </div>
 
-      <!-- Bottom Control Bar -->
       <footer class="grid grid-cols-3 gap-2 pt-0.5">
         <button id="btn-game-pause" class="btn-game rounded-xl py-2.5 text-xs sm:text-sm font-bold text-white flex items-center justify-center gap-1.5">
           <span>⏸</span> 一時停止
@@ -278,7 +323,7 @@
           <span>⚙</span> 設定
         </button>
         <button id="btn-game-home" class="btn-game rounded-xl py-2.5 text-xs sm:text-sm font-bold text-amber-200 flex items-center justify-center gap-1.5">
-          <span>🏠</span> ホームへ戻る
+          <span>🏠</span> <span id="btn-game-home-label">ホームへ戻る</span>
         </button>
       </footer>
     </section>
@@ -286,7 +331,6 @@
     <!-- ================= MODAL OVERLAY ================= -->
     <div id="modal-backdrop" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3">
 
-      <!-- STAGE SELECT MODAL -->
       <div id="modal-stages" class="hidden modal-box w-full max-w-lg glass-panel rounded-2xl p-4 sm:p-5 flex flex-col gap-3 max-h-[90vh]">
         <div class="flex items-center justify-between border-b border-slate-700/70 pb-2.5">
           <h2 class="text-lg font-black text-sky-100">ステージ選択</h2>
@@ -295,7 +339,6 @@
         <div id="stage-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 overflow-y-auto custom-scroll pr-1"></div>
       </div>
 
-      <!-- RESUME CHOICE MODAL -->
       <div id="modal-resume-choice" class="hidden modal-box w-full max-w-sm glass-panel rounded-2xl p-5 flex flex-col gap-3 text-center">
         <h2 class="text-lg font-black text-amber-200">中断データがあります</h2>
         <p id="resume-choice-desc" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
@@ -308,7 +351,6 @@
         </div>
       </div>
 
-      <!-- RETURN TO HOME CONFIRM MODAL -->
       <div id="modal-home-confirm" class="hidden modal-box w-full max-w-sm glass-panel rounded-2xl p-5 flex flex-col gap-4 text-center">
         <h2 class="text-lg font-black text-amber-200">ホーム画面に戻りますか？</h2>
         <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
@@ -320,7 +362,6 @@
         </div>
       </div>
 
-      <!-- PAUSE MODAL -->
       <div id="modal-pause" class="hidden modal-box w-full max-w-sm glass-panel rounded-2xl p-5 flex flex-col gap-3 text-center">
         <h2 class="text-xl font-black text-sky-100">一時停止中</h2>
         <div class="flex flex-col gap-2.5 pt-1">
@@ -331,7 +372,6 @@
         </div>
       </div>
 
-      <!-- STAGE CLEAR MODAL -->
       <div id="modal-clear" class="hidden modal-box w-full max-w-sm glass-panel rounded-2xl p-5 flex flex-col gap-3 text-center">
         <div class="text-xs font-bold tracking-widest text-amber-300">CONGRATULATIONS!</div>
         <h2 class="text-2xl font-black text-white">STAGE CLEAR</h2>
@@ -359,14 +399,12 @@
         </div>
       </div>
 
-      <!-- SETTINGS & CUSTOMIZE MODAL -->
       <div id="modal-settings" class="hidden modal-box w-full max-w-md glass-panel rounded-2xl p-4 sm:p-5 flex flex-col gap-4 max-h-[90vh] overflow-y-auto custom-scroll">
         <div class="flex items-center justify-between border-b border-slate-700/70 pb-2">
           <h2 class="text-lg font-black text-sky-100">編成・設定</h2>
           <button data-close-modal class="btn-game rounded-lg px-3 py-1 text-xs font-bold">閉じる</button>
         </div>
 
-        <!-- Sound -->
         <div class="space-y-2">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-sky-200">効果音（金属系）</span>
@@ -382,7 +420,6 @@
           </div>
         </div>
 
-        <!-- Paddle Sensitivity -->
         <div class="space-y-2">
           <div class="flex items-center gap-3">
             <span class="text-xs font-bold text-sky-200 shrink-0">パドル感度</span>
@@ -391,10 +428,8 @@
           </div>
         </div>
 
-        <!-- Ball Customization -->
         <div class="space-y-2.5 pt-2 border-t border-slate-700/60">
           <div class="text-xs font-bold text-sky-200">球の外見カスタマイズ</div>
-
           <div class="flex items-center gap-4">
             <canvas id="ball-preview-canvas" width="76" height="76" class="rounded-full bg-slate-900/90 border border-sky-400/50 shrink-0"></canvas>
             <div class="flex-1 space-y-2">
@@ -406,7 +441,6 @@
             </div>
           </div>
 
-          <!-- Image upload -->
           <div class="rounded-xl bg-slate-900/60 border border-slate-700/70 p-3 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <label class="btn-game rounded-lg px-3 py-1.5 text-xs font-bold cursor-pointer">
@@ -433,22 +467,19 @@
         </div>
       </div>
 
-      <!-- PLAYER INFO MODAL -->
       <div id="modal-profile" class="hidden modal-box w-full max-w-md glass-panel rounded-2xl p-4 sm:p-5 flex flex-col gap-4 max-h-[90vh] overflow-y-auto custom-scroll">
         <div class="flex items-center justify-between border-b border-slate-700/70 pb-2">
           <h2 class="text-lg font-black text-sky-100">プレイヤー情報</h2>
           <button data-close-modal class="btn-game rounded-lg px-3 py-1 text-xs font-bold">閉じる</button>
         </div>
-
         <div class="rounded-xl bg-slate-900/65 border border-slate-700/70 p-3 space-y-2">
           <div class="text-xs font-bold text-sky-200">プレイヤー名の変更</div>
           <div class="flex gap-2">
             <input id="input-player-name" type="text" maxlength="16" class="flex-1 px-3 py-2 rounded-lg bg-slate-950 border border-slate-600 text-sm text-white" placeholder="PLAYER">
             <button id="btn-save-player-name" class="btn-primary rounded-lg px-4 py-2 text-xs font-bold text-white">変更</button>
           </div>
-          <div class="text-[11px] text-slate-400">ID: <span id="profile-player-id" class="font-mono">-</span>（名前を変更しても記録は維持されます）</div>
+          <div class="text-[11px] text-slate-400">ID: <span id="profile-player-id" class="font-mono">-</span></div>
         </div>
-
         <div class="grid grid-cols-2 gap-2.5 text-xs">
           <div class="rounded-xl bg-slate-900/65 border border-slate-700/70 p-3">
             <div class="text-slate-400">総プレイ時間</div>
@@ -477,20 +508,72 @@
         </div>
       </div>
 
-      <!-- RANKING MODAL -->
       <div id="modal-ranking" class="hidden modal-box w-full max-w-md glass-panel rounded-2xl p-4 sm:p-5 flex flex-col gap-3 max-h-[90vh]">
         <div class="flex items-center justify-between border-b border-slate-700/70 pb-2">
           <h2 class="text-lg font-black text-sky-100">ランキング</h2>
           <button data-close-modal class="btn-game rounded-lg px-3 py-1 text-xs font-bold">閉じる</button>
         </div>
-        <div class="rounded-lg bg-amber-500/15 border border-amber-400/40 px-3 py-2 text-[11px] text-amber-200">
-          ローカルモード：オンラインサーバー未接続のため、自身の記録のみを表示しています（架空のプレイヤー記録は表示しません）。
+        <div id="ranking-status-banner" class="rounded-lg bg-amber-500/15 border border-amber-400/40 px-3 py-2 text-[11px] text-amber-200">
+          オンラインランキングに接続できません（ローカル記録のみ表示中・架空データは表示しません）
         </div>
         <select id="ranking-stage-select" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-600 text-sm text-white font-bold"></select>
-        <div id="ranking-list" class="overflow-y-auto custom-scroll space-y-1.5 pr-1 max-h-[50vh]"></div>
+        <div id="ranking-my-summary" class="rounded-lg bg-slate-900/75 border border-sky-500/30 px-3 py-2 text-[11px] grid grid-cols-2 gap-1 text-slate-200"></div>
+        <div id="ranking-list" class="overflow-y-auto custom-scroll space-y-1.5 pr-1 max-h-[42vh]"></div>
       </div>
 
-      <!-- SAVE DATA MODAL -->
+      <div id="modal-custom-stages" class="hidden modal-box w-full max-w-lg glass-panel rounded-2xl p-4 sm:p-5 flex flex-col gap-3 max-h-[90vh]">
+        <div class="flex items-center justify-between border-b border-slate-700/70 pb-2">
+          <h2 class="text-lg font-black text-purple-200">自作ステージ一覧</h2>
+          <button data-close-modal class="btn-game rounded-lg px-3 py-1 text-xs font-bold">閉じる</button>
+        </div>
+        <div id="custom-stage-list" class="space-y-2 overflow-y-auto custom-scroll pr-1 max-h-[60vh]"></div>
+      </div>
+
+      <div id="modal-bg-settings" class="hidden modal-box w-full max-w-md glass-panel rounded-2xl p-4 sm:p-5 flex flex-col gap-4 max-h-[90vh] overflow-y-auto custom-scroll">
+        <div class="flex items-center justify-between border-b border-slate-700/70 pb-2">
+          <h2 class="text-lg font-black text-cyan-200">背景設定</h2>
+          <button data-close-modal class="btn-game rounded-lg px-3 py-1 text-xs font-bold">閉じる</button>
+        </div>
+        <div class="space-y-2 rounded-xl bg-slate-900/65 border border-slate-700/70 p-3 text-xs">
+          <div class="font-bold text-sky-200">ホーム画面の背景</div>
+          <div class="flex gap-2">
+            <label class="btn-game rounded-lg px-3 py-1.5 font-bold cursor-pointer">画像を選択<input id="input-bg-home" type="file" accept="image/png,image/jpeg,image/webp" class="hidden"></label>
+            <button id="btn-bg-home-reset" class="btn-game rounded-lg px-3 py-1.5 font-bold text-rose-200">初期に戻す</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <label class="flex flex-col">表示方法
+              <select id="bg-home-fit" class="mt-0.5 px-2 py-1 rounded bg-slate-950 border border-slate-600 text-white">
+                <option value="cover">画面全体に合わせる</option>
+                <option value="contain">画像全体を表示</option>
+                <option value="center">中央基準で拡大</option>
+              </select>
+            </label>
+            <label class="flex flex-col">暗さ(オーバーレイ)
+              <input id="bg-home-dim" type="range" min="0" max="90" value="60" class="mt-1.5 accent-sky-400">
+            </label>
+          </div>
+        </div>
+        <div class="space-y-2 rounded-xl bg-slate-900/65 border border-slate-700/70 p-3 text-xs">
+          <div class="font-bold text-purple-200">ゲーム画面の背景</div>
+          <div class="flex gap-2">
+            <label class="btn-game rounded-lg px-3 py-1.5 font-bold cursor-pointer">画像を選択<input id="input-bg-game" type="file" accept="image/png,image/jpeg,image/webp" class="hidden"></label>
+            <button id="btn-bg-game-reset" class="btn-game rounded-lg px-3 py-1.5 font-bold text-rose-200">初期に戻す</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <label class="flex flex-col">表示方法
+              <select id="bg-game-fit" class="mt-0.5 px-2 py-1 rounded bg-slate-950 border border-slate-600 text-white">
+                <option value="cover">画面全体に合わせる</option>
+                <option value="contain">画像全体を表示</option>
+                <option value="center">中央基準で拡大</option>
+              </select>
+            </label>
+            <label class="flex flex-col">暗さ(オーバーレイ)
+              <input id="bg-game-dim" type="range" min="0" max="90" value="68" class="mt-1.5 accent-sky-400">
+            </label>
+          </div>
+        </div>
+      </div>
+
       <div id="modal-save" class="hidden modal-box w-full max-w-md glass-panel rounded-2xl p-4 sm:p-5 flex flex-col gap-3 max-h-[90vh] overflow-y-auto custom-scroll">
         <div class="flex items-center justify-between border-b border-slate-700/70 pb-2">
           <h2 class="text-lg font-black text-sky-100">セーブデータ管理</h2>
@@ -509,7 +592,6 @@
         </div>
       </div>
 
-      <!-- HELP MODAL -->
       <div id="modal-help" class="hidden modal-box w-full max-w-md glass-panel rounded-2xl p-4 sm:p-5 flex flex-col gap-3 max-h-[90vh] overflow-y-auto custom-scroll">
         <div class="flex items-center justify-between border-b border-slate-700/70 pb-2">
           <h2 class="text-lg font-black text-sky-100">操作説明</h2>
@@ -525,12 +607,12 @@
             発射後は画面を左右にスワイプ／ドラッグしてパドルを動かします。端に当てるほど角度がつきます。
           </div>
           <div class="rounded-xl bg-slate-900/65 p-3 border border-slate-700/60">
-            <div class="font-bold text-sky-200 mb-1">3. アイテム（確率5%）</div>
+            <div class="font-bold text-sky-200 mb-1">3. アイテム</div>
             ・拡大：パドル幅1.5倍（15秒）<br>
             ・縮小：パドル幅0.7倍（15秒）<br>
             ・2倍速：球の速度2倍（10秒）<br>
             ・4倍速：球の速度4倍（5秒）<br>
-            ・<span class="text-amber-300 font-bold">STAR POWER (3%)</span>：球がブロックを貫通（10秒）
+            ・<span class="text-amber-300 font-bold">STAR POWER</span>：球がブロックを貫通（10秒）
           </div>
           <div class="rounded-xl bg-slate-900/65 p-3 border border-slate-700/60">
             <div class="font-bold text-amber-200 mb-1">4. 星評価ルール</div>
@@ -548,495 +630,167 @@
     (() => {
       'use strict';
 
-      /* =====================================================================
-       * 1. MODULAR STAGE DEFINITIONS (Easy to extend by adding to STAGES)
-       * ===================================================================== */
       const COLORS = {
-        red: '#ef4444',
-        blue: '#3b82f6',
-        yellow: '#eab308',
-        green: '#22c55e',
-        purple: '#a855f7',
-        orange: '#f97316',
-        cyan: '#06b6d4',
-        pink: '#f472b6',
-        black: '#111827',
-        metal: '#64748b'
+        red: '#ef4444', blue: '#3b82f6', yellow: '#eab308', green: '#22c55e',
+        purple: '#a855f7', orange: '#f97316', cyan: '#06b6d4', pink: '#f472b6',
+        black: '#111827', metal: '#64748b'
       };
-
       const ROW_PALETTE = [
         COLORS.red, COLORS.orange, COLORS.yellow, COLORS.green,
         COLORS.cyan, COLORS.blue, COLORS.purple, COLORS.pink
       ];
 
-      /**
-       * Generate blocks in normalized coordinates [0..1] for resolution independence
-       */
       function buildStageBlocks(stage) {
         const blocks = [];
         const idPrefix = stage.id;
-
         if (stage.id === '1-1') {
-          // 8 rows x 6 cols = 48 rectangular blocks
-          const rows = 8, cols = 6;
-          const areaW = 0.88, areaH = 0.34;
-          const startX = (1 - areaW) / 2;
-          const startY = 0.08;
-          const gapX = 0.014, gapY = 0.012;
-          const bw = (areaW - gapX * (cols - 1)) / cols;
-          const bh = (areaH - gapY * (rows - 1)) / rows;
+          const rows = 8, cols = 6, areaW = 0.88, areaH = 0.34, startX = 0.06, startY = 0.08, gapX = 0.014, gapY = 0.012;
+          const bw = (areaW - gapX * (cols - 1)) / cols, bh = (areaH - gapY * (rows - 1)) / rows;
           let idx = 0;
-          for (let r = 0; r < rows; r++) {
-            for (let c = 0; c < cols; c++) {
-              blocks.push({
-                id: `${idPrefix}_${idx++}`,
-                shape: 'rect',
-                cx: startX + c * (bw + gapX) + bw / 2,
-                cy: startY + r * (bh + gapY) + bh / 2,
-                w: bw,
-                h: bh,
-                angle: 0,
-                hp: 1,
-                maxHp: 1,
-                color: ROW_PALETTE[r % ROW_PALETTE.length],
-                type: 'normal',
-                destroyed: false
-              });
-            }
+          for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+            blocks.push({ id: `${idPrefix}_${idx++}`, shape: 'rect', cx: startX + c * (bw + gapX) + bw / 2, cy: startY + r * (bh + gapY) + bh / 2, w: bw, h: bh, angle: 0, hp: 1, maxHp: 1, color: ROW_PALETTE[r % ROW_PALETTE.length], type: 'normal', destroyed: false });
           }
         } else if (stage.id === '1-2') {
-          // Centered trapezoid: 8 rows (1,2,3,4,5,6,7,8) = 36 rectangular blocks
-          const rows = 8, maxCols = 8;
-          const areaW = 0.90, areaH = 0.36;
-          const startY = 0.08;
-          const gapX = 0.012, gapY = 0.012;
-          const bw = (areaW - gapX * (maxCols - 1)) / maxCols;
-          const bh = (areaH - gapY * (rows - 1)) / rows;
+          const rows = 8, maxCols = 8, areaW = 0.90, areaH = 0.36, startY = 0.08, gapX = 0.012, gapY = 0.012;
+          const bw = (areaW - gapX * (maxCols - 1)) / maxCols, bh = (areaH - gapY * (rows - 1)) / rows;
           let idx = 0;
           for (let r = 0; r < rows; r++) {
-            const count = r + 1;
-            const rowW = count * bw + (count - 1) * gapX;
-            const rowStartX = (1 - rowW) / 2;
+            const count = r + 1, rowW = count * bw + (count - 1) * gapX, rowStartX = (1 - rowW) / 2;
             for (let c = 0; c < count; c++) {
-              blocks.push({
-                id: `${idPrefix}_${idx++}`,
-                shape: 'rect',
-                cx: rowStartX + c * (bw + gapX) + bw / 2,
-                cy: startY + r * (bh + gapY) + bh / 2,
-                w: bw,
-                h: bh,
-                angle: 0,
-                hp: 1,
-                maxHp: 1,
-                color: ROW_PALETTE[(r + c) % ROW_PALETTE.length],
-                type: 'normal',
-                destroyed: false
-              });
+              blocks.push({ id: `${idPrefix}_${idx++}`, shape: 'rect', cx: rowStartX + c * (bw + gapX) + bw / 2, cy: startY + r * (bh + gapY) + bh / 2, w: bw, h: bh, angle: 0, hp: 1, maxHp: 1, color: ROW_PALETTE[(r + c) % ROW_PALETTE.length], type: 'normal', destroyed: false });
             }
           }
         } else if (stage.id === '1-3') {
-          // Diamond layout: 8 rows (1,2,3,4,4,3,2,1) = 20 rotated 45° diamond blocks
-          const rowCounts = [1, 2, 3, 4, 4, 3, 2, 1];
-          const startY = 0.11;
-          const spacingY = 0.052;
-          const spacingX = 0.14;
-          const sideNorm = 0.068;
+          const rowCounts = [1, 2, 3, 4, 4, 3, 2, 1], startY = 0.11, spacingY = 0.052, spacingX = 0.14, sideNorm = 0.068;
           let idx = 0;
           for (let r = 0; r < rowCounts.length; r++) {
-            const count = rowCounts[r];
-            const rowW = (count - 1) * spacingX;
-            const startX = 0.5 - rowW / 2;
+            const count = rowCounts[r], startX = 0.5 - ((count - 1) * spacingX) / 2;
             for (let c = 0; c < count; c++) {
               const isHard = (r === 3 || r === 4) && (c === 1 || c === 2);
-              blocks.push({
-                id: `${idPrefix}_${idx++}`,
-                shape: 'diamond',
-                cx: startX + c * spacingX,
-                cy: startY + r * spacingY,
-                w: sideNorm,
-                h: sideNorm,
-                angle: Math.PI / 4,
-                hp: isHard ? 3 : 1,
-                maxHp: isHard ? 3 : 1,
-                color: isHard ? COLORS.metal : ROW_PALETTE[(r + c) % ROW_PALETTE.length],
-                type: isHard ? 'hard' : 'normal',
-                destroyed: false
-              });
+              blocks.push({ id: `${idPrefix}_${idx++}`, shape: 'diamond', cx: startX + c * spacingX, cy: startY + r * spacingY, w: sideNorm, h: sideNorm, angle: Math.PI / 4, hp: isHard ? 3 : 1, maxHp: isHard ? 3 : 1, color: isHard ? COLORS.metal : ROW_PALETTE[(r + c) % ROW_PALETTE.length], type: isHard ? 'hard' : 'normal', destroyed: false });
             }
           }
-        } else if (stage.id === '1-4') {
-          // Exact 7 cols x 8 rows pattern (40 blocks: 35 Black, 3 Pink, 2 Yellow)
-          const pattern = [
-            ['B', '.', '.', '.', '.', '.', 'B'],
-            ['B', 'P', 'B', '.', 'B', 'P', 'B'],
-            ['B', 'B', 'B', 'B', 'B', 'B', 'B'],
-            ['B', 'B', 'Y', 'B', 'Y', 'B', 'B'],
-            ['B', 'B', 'B', 'P', 'B', 'B', 'B'],
-            ['.', 'B', 'B', 'B', 'B', 'B', '.'],
-            ['.', '.', 'B', 'B', 'B', '.', '.'],
-            ['.', '.', 'B', 'B', 'B', '.', '.']
-          ];
-          const colorMap = { B: COLORS.black, P: COLORS.pink, Y: COLORS.yellow };
-          const rows = 8, cols = 7;
-          const areaW = 0.88, areaH = 0.36;
-          const startX = (1 - areaW) / 2;
-          const startY = 0.08;
-          const gapX = 0.012, gapY = 0.012;
-          const bw = (areaW - gapX * (cols - 1)) / cols;
-          const bh = (areaH - gapY * (rows - 1)) / rows;
-          let idx = 0;
-          for (let r = 0; r < rows; r++) {
-            for (let c = 0; c < cols; c++) {
-              const code = pattern[r][c];
-              if (code === '.') continue;
-              blocks.push({
-                id: `${idPrefix}_${idx++}`,
-                shape: 'rect',
-                cx: startX + c * (bw + gapX) + bw / 2,
-                cy: startY + r * (bh + gapY) + bh / 2,
-                w: bw,
-                h: bh,
-                angle: 0,
-                hp: 1,
-                maxHp: 1,
-                color: colorMap[code],
-                type: code === 'B' ? 'black' : (code === 'P' ? 'pink' : 'yellow'),
-                destroyed: false
-              });
-            }
-          }
-        } else if (stage.id === '1-5') {
-          // Stage 1-5: STAR EXPLOSION (5-pointed star in 8 rows x 7 cols, center bomb 🧨)
-          const pattern = [
-            ['.', '.', '.', 'G', '.', '.', '.'], // Row 0: top tip
-            ['.', '.', 'Y', 'Y', 'Y', '.', '.'], // Row 1
-            ['R', 'O', 'Y', 'Y', 'Y', 'O', 'R'], // Row 2: left/right arms
-            ['.', 'O', 'Y', 'X', 'Y', 'O', '.'], // Row 3: center bomb (X)
-            ['.', '.', 'O', 'G', 'O', '.', '.'], // Row 4
-            ['.', 'O', 'Y', 'G', 'Y', 'O', '.'], // Row 5
-            ['.', 'R', 'O', '.', 'O', 'R', '.'], // Row 6: lower legs
-            ['R', '.', '.', '.', '.', '.', 'R']  // Row 7: bottom tips
-          ];
-          const colorMap = {
-            G: '#facc15', // gold
-            Y: '#fde047', // yellow
-            O: '#f97316', // orange
-            R: '#f87171', // bright red
-            X: '#7f1d1d'  // dark red bomb
+        } else {
+          const patterns = {
+            '1-4': [
+              ['B','.','.','.','.','.','B'],['B','P','B','.','B','P','B'],['B','B','B','B','B','B','B'],['B','B','Y','B','Y','B','B'],
+              ['B','B','B','P','B','B','B'],['.','B','B','B','B','B','.'],['.','.','B','B','B','.','.'],['.','.','B','B','B','.','.']
+            ],
+            '1-5': [
+              ['.','.','.','G','.','.','.'],['.','.','Y','Y','Y','.','.'],['R','O','Y','Y','Y','O','R'],['.','O','Y','X','Y','O','.'],
+              ['.','.','O','G','O','.','.'],['.','O','Y','G','Y','O','.'],['.','R','O','.','O','R','.'],['R','.','.','.','.','.','R']
+            ],
+            '1-6': [
+              ['.','W','W','W','W','W','.'],['W','W','W','W','W','W','W'],['E','W','C','C','C','W','E'],['E','C','K','C','K','C','E'],
+              ['.','C','C','C','C','C','.'],['.','C','C','P','C','C','.'],['.','S','C','C','C','S','.'],['.','.','W','W','W','.','.']
+            ],
+            '1-7': [
+              ['.','.','P','B','P','.','.'],['.','P','B','L','B','P','.'],['P','B','L','W','L','B','P'],['S','B','L','W','L','B','S'],
+              ['S','B','L','W','L','B','S'],['P','B','L','W','L','B','P'],['.','P','B','L','B','P','.'],['.','.','P','B','P','.','.']
+            ]
           };
-          const rows = 8, cols = 7;
-          const areaW = 0.88, areaH = 0.36;
-          const startX = (1 - areaW) / 2;
-          const startY = 0.08;
-          const gapX = 0.012, gapY = 0.012;
-          const bw = (areaW - gapX * (cols - 1)) / cols;
-          const bh = (areaH - gapY * (rows - 1)) / rows;
-          let idx = 0;
-          for (let r = 0; r < rows; r++) {
-            for (let c = 0; c < cols; c++) {
-              const code = pattern[r][c];
-              if (code === '.') continue;
-              const isBomb = code === 'X';
-              blocks.push({
-                id: `${idPrefix}_${idx++}`,
-                row: r,
-                col: c,
-                shape: 'rect',
-                cx: startX + c * (bw + gapX) + bw / 2,
-                cy: startY + r * (bh + gapY) + bh / 2,
-                w: bw,
-                h: bh,
-                angle: 0,
-                hp: 1,
-                maxHp: 1,
-                color: colorMap[code],
-                type: isBomb ? 'bomb' : 'star',
-                destroyed: false
-              });
-            }
-          }
-        } else if (stage.id === '1-6') {
-          // Stage 1-6: SHEEP LAND (Sheep face in 8 rows x 7 cols)
-          const pattern = [
-            ['.', 'W', 'W', 'W', 'W', 'W', '.'], // Row 0: fluffy wool top
-            ['W', 'W', 'W', 'W', 'W', 'W', 'W'], // Row 1: head wool
-            ['E', 'W', 'C', 'C', 'C', 'W', 'E'], // Row 2: ears + face
-            ['E', 'C', 'K', 'C', 'K', 'C', 'E'], // Row 3: ears + eyes
-            ['.', 'C', 'C', 'C', 'C', 'C', '.'], // Row 4: cheeks
-            ['.', 'C', 'C', 'P', 'C', 'C', '.'], // Row 5: pink nose
-            ['.', 'S', 'C', 'C', 'C', 'S', '.'], // Row 6: chin / subtle gray
-            ['.', '.', 'W', 'W', 'W', '.', '.']  // Row 7: lower wool
-          ];
           const colorMap = {
-            W: '#f8fafc', // wool white
-            C: '#fef3c7', // cream face
-            E: '#d6b48a', // beige ears
-            K: '#111827', // black eyes
-            P: '#f472b6', // pink nose
-            S: '#cbd5e1'  // light gray support
+            B: COLORS.black, P: COLORS.pink, Y: COLORS.yellow, G: '#facc15', O: '#f97316',
+            R: '#f87171', X: '#7f1d1d', W: '#f8fafc', C: '#fef3c7', E: '#d6b48a',
+            K: '#111827', S: '#cbd5e1', L: '#38bdf8'
           };
-          const rows = 8, cols = 7;
-          const areaW = 0.88, areaH = 0.36;
-          const startX = (1 - areaW) / 2;
-          const startY = 0.08;
-          const gapX = 0.012, gapY = 0.012;
-          const bw = (areaW - gapX * (cols - 1)) / cols;
-          const bh = (areaH - gapY * (rows - 1)) / rows;
+          const pattern = patterns[stage.id] || patterns['1-4'];
+          const rows = 8, cols = 7, areaW = 0.88, areaH = 0.36, startX = 0.06, startY = 0.08, gapX = 0.012, gapY = 0.012;
+          const bw = (areaW - gapX * (cols - 1)) / cols, bh = (areaH - gapY * (rows - 1)) / rows;
           let idx = 0;
-          for (let r = 0; r < rows; r++) {
-            for (let c = 0; c < cols; c++) {
-              const code = pattern[r][c];
-              if (code === '.') continue;
-              blocks.push({
-                id: `${idPrefix}_${idx++}`,
-                row: r,
-                col: c,
-                shape: 'rect',
-                cx: startX + c * (bw + gapX) + bw / 2,
-                cy: startY + r * (bh + gapY) + bh / 2,
-                w: bw,
-                h: bh,
-                angle: 0,
-                hp: 1,
-                maxHp: 1,
-                color: colorMap[code],
-                type: 'sheep',
-                destroyed: false
-              });
-            }
-          }
-        } else if (stage.id === '1-7') {
-          // Stage 1-7: STAR POWER (Cylinder shape in 8 rows x 7 cols)
-          const pattern = [
-            ['.', '.', 'P', 'B', 'P', '.', '.'], // Row 0: narrow top
-            ['.', 'P', 'B', 'L', 'B', 'P', '.'], // Row 1
-            ['P', 'B', 'L', 'W', 'L', 'B', 'P'], // Row 2: wide center
-            ['S', 'B', 'L', 'W', 'L', 'B', 'S'], // Row 3
-            ['S', 'B', 'L', 'W', 'L', 'B', 'S'], // Row 4
-            ['P', 'B', 'L', 'W', 'L', 'B', 'P'], // Row 5
-            ['.', 'P', 'B', 'L', 'B', 'P', '.'], // Row 6
-            ['.', '.', 'P', 'B', 'P', '.', '.']  // Row 7: narrow bottom
-          ];
-          const colorMap = {
-            B: '#2563eb', // blue
-            L: '#38bdf8', // light blue / cyan
-            P: '#7c3aed', // purple
-            S: '#cbd5e1', // silver
-            W: '#f8fafc'  // white
-          };
-          const rows = 8, cols = 7;
-          const areaW = 0.88, areaH = 0.36;
-          const startX = (1 - areaW) / 2;
-          const startY = 0.08;
-          const gapX = 0.012, gapY = 0.012;
-          const bw = (areaW - gapX * (cols - 1)) / cols;
-          const bh = (areaH - gapY * (rows - 1)) / rows;
-          let idx = 0;
-          for (let r = 0; r < rows; r++) {
-            for (let c = 0; c < cols; c++) {
-              const code = pattern[r][c];
-              if (code === '.') continue;
-              blocks.push({
-                id: `${idPrefix}_${idx++}`,
-                row: r,
-                col: c,
-                shape: 'rect',
-                cx: startX + c * (bw + gapX) + bw / 2,
-                cy: startY + r * (bh + gapY) + bh / 2,
-                w: bw,
-                h: bh,
-                angle: 0,
-                hp: 1,
-                maxHp: 1,
-                color: colorMap[code],
-                type: 'cylinder',
-                destroyed: false
-              });
-            }
+          for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+            const code = pattern[r][c];
+            if (code === '.') continue;
+            blocks.push({ id: `${idPrefix}_${idx++}`, row: r, col: c, shape: 'rect', cx: startX + c * (bw + gapX) + bw / 2, cy: startY + r * (bh + gapY) + bh / 2, w: bw, h: bh, angle: 0, hp: 1, maxHp: 1, color: colorMap[code] || '#38bdf8', type: code === 'X' ? 'bomb' : 'normal', destroyed: false });
           }
         }
         return blocks;
       }
 
       const STAGES = [
-        {
-          id: '1-1',
-          number: '1-1',
-          name: 'STAGE 1-1',
-          subtitle: '基本配置（48個）',
-          itemDropRate: 0.05,
-          starItemDropRate: 0.03,
-          baseBallSpeed: 0.52,
-          paddleWidthRatio: 0.21,
-          difficulty: 'EASY'
-        },
-        {
-          id: '1-2',
-          number: '1-2',
-          name: 'STAGE 1-2',
-          subtitle: '台形配置（36個）',
-          itemDropRate: 0.05,
-          starItemDropRate: 0.03,
-          baseBallSpeed: 0.54,
-          paddleWidthRatio: 0.20,
-          difficulty: 'NORMAL'
-        },
-        {
-          id: '1-3',
-          number: '1-3',
-          name: 'STAGE 1-3',
-          subtitle: 'ひし形・金属（20個）',
-          itemDropRate: 0.05,
-          starItemDropRate: 0.03,
-          baseBallSpeed: 0.56,
-          paddleWidthRatio: 0.20,
-          difficulty: 'HARD'
-        },
-        {
-          id: '1-4',
-          number: '1-4',
-          name: 'STAGE 1-4',
-          subtitle: '特殊模様（40個）',
-          itemDropRate: 0.05,
-          starItemDropRate: 0.03,
-          baseBallSpeed: 0.58,
-          paddleWidthRatio: 0.19,
-          difficulty: 'EXPERT'
-        },
-        {
-          id: '1-5',
-          number: '1-5',
-          name: 'STAR EXPLOSION',
-          subtitle: '星形・爆弾（24個）',
-          itemDropRate: 0.05,
-          starItemDropRate: 0.03,
-          baseBallSpeed: 0.58,
-          paddleWidthRatio: 0.19,
-          difficulty: 'EXPERT'
-        },
-        {
-          id: '1-6',
-          number: '1-6',
-          name: 'SHEEP LAND',
-          subtitle: '羊の顔（45個）',
-          itemDropRate: 0.05,
-          starItemDropRate: 0.03,
-          baseBallSpeed: 0.60,
-          paddleWidthRatio: 0.19,
-          difficulty: 'EXPERT'
-        },
-        {
-          id: '1-7',
-          number: '1-7',
-          name: 'STAR POWER',
-          subtitle: '円柱型・無敵貫通（44個）',
-          itemDropRate: 0.05,
-          starItemDropRate: 0.03,
-          baseBallSpeed: 0.60,
-          paddleWidthRatio: 0.18,
-          difficulty: 'MASTER'
-        }
+        { id: '1-1', number: '1-1', name: 'STAGE 1-1', subtitle: '基本配置（48個）', itemDropRate: 0.05, starItemDropRate: 0.03, baseBallSpeed: 0.52, paddleWidthRatio: 0.21 },
+        { id: '1-2', number: '1-2', name: 'STAGE 1-2', subtitle: '台形配置（36個）', itemDropRate: 0.05, starItemDropRate: 0.03, baseBallSpeed: 0.54, paddleWidthRatio: 0.20 },
+        { id: '1-3', number: '1-3', name: 'STAGE 1-3', subtitle: 'ひし形・金属（20個）', itemDropRate: 0.05, starItemDropRate: 0.03, baseBallSpeed: 0.56, paddleWidthRatio: 0.20 },
+        { id: '1-4', number: '1-4', name: 'STAGE 1-4', subtitle: '特殊模様（40個）', itemDropRate: 0.05, starItemDropRate: 0.03, baseBallSpeed: 0.58, paddleWidthRatio: 0.19 },
+        { id: '1-5', number: '1-5', name: 'STAR EXPLOSION', subtitle: '星形・爆弾（24個）', itemDropRate: 0.05, starItemDropRate: 0.03, baseBallSpeed: 0.58, paddleWidthRatio: 0.19 },
+        { id: '1-6', number: '1-6', name: 'SHEEP LAND', subtitle: '羊の顔（45個）', itemDropRate: 0.05, starItemDropRate: 0.03, baseBallSpeed: 0.60, paddleWidthRatio: 0.19 },
+        { id: '1-7', number: '1-7', name: 'STAR POWER', subtitle: '円柱型・無敵貫通（44個）', itemDropRate: 0.05, starItemDropRate: 0.03, baseBallSpeed: 0.60, paddleWidthRatio: 0.18 }
       ];
 
-      /* =====================================================================
-       * 2. INDEXED DB FOR BALL IMAGE STORAGE
-       * ===================================================================== */
       const DB_NAME = 'CosmicBreakoutDB';
       const DB_STORE = 'assets';
       const BALL_IMG_KEY = 'customBallImage';
+      const BG_HOME_KEY = 'bgHomeImage';
+      const BG_GAME_KEY = 'bgGameImage';
 
       function openDB() {
         return new Promise((resolve, reject) => {
           const req = indexedDB.open(DB_NAME, 1);
           req.onupgradeneeded = () => {
             const db = req.result;
-            if (!db.objectStoreNames.contains(DB_STORE)) {
-              db.createObjectStore(DB_STORE);
-            }
+            if (!db.objectStoreNames.contains(DB_STORE)) db.createObjectStore(DB_STORE);
           };
           req.onsuccess = () => resolve(req.result);
           req.onerror = () => reject(req.error);
         });
       }
 
-      async function saveBallImageToDB(dataUrl) {
+      async function saveAssetToDB(key, dataUrl) {
         try {
           const db = await openDB();
           return new Promise((resolve, reject) => {
             const tx = db.transaction(DB_STORE, 'readwrite');
-            tx.objectStore(DB_STORE).put(dataUrl, BALL_IMG_KEY);
+            tx.objectStore(DB_STORE).put(dataUrl, key);
             tx.oncomplete = () => resolve(true);
             tx.onerror = () => reject(tx.error);
           });
-        } catch (e) {
-          console.warn('IndexedDB save failed', e);
-          return false;
-        }
+        } catch (e) { return false; }
       }
-
-      async function loadBallImageFromDB() {
+      async function loadAssetFromDB(key) {
         try {
           const db = await openDB();
           return new Promise((resolve) => {
             const tx = db.transaction(DB_STORE, 'readonly');
-            const req = tx.objectStore(DB_STORE).get(BALL_IMG_KEY);
+            const req = tx.objectStore(DB_STORE).get(key);
             req.onsuccess = () => resolve(req.result || null);
             req.onerror = () => resolve(null);
           });
-        } catch (e) {
-          return null;
-        }
+        } catch (e) { return null; }
       }
-
-      async function clearBallImageFromDB() {
+      async function clearAssetFromDB(key) {
         try {
           const db = await openDB();
           return new Promise((resolve) => {
             const tx = db.transaction(DB_STORE, 'readwrite');
-            tx.objectStore(DB_STORE).delete(BALL_IMG_KEY);
+            tx.objectStore(DB_STORE).delete(key);
             tx.oncomplete = () => resolve(true);
           });
-        } catch (e) {
-          return false;
-        }
+        } catch (e) { return false; }
       }
 
-      /* =====================================================================
-       * 3. SAVE DATA MANAGEMENT (localStorage + Backward Compatibility)
-       * ===================================================================== */
       const SAVE_KEY = 'cosmic_breakout_save_v1';
-
       function generatePlayerId() {
         return 'PLR-' + Math.random().toString(36).slice(2, 8).toUpperCase() + '-' + Date.now().toString(36).slice(-4).toUpperCase();
       }
-
       function createDefaultSave() {
         return {
-          version: 2,
+          version: 3,
           playerId: generatePlayerId(),
           playerName: 'PLAYER',
           unlockedStages: ['1-1'],
           stageProgress: {},
+          customStages: [],
+          editorUnlocks: { hardBlock: false, bombBlock: false, starItem: false, editor: false },
           inProgress: null,
           settings: {
-            orientation: 'portrait',
-            sfxEnabled: true,
-            sfxVolume: 0.6,
-            sensitivity: 1.0,
-            ballColor: '#ffffff',
-            imgScale: 1.0,
-            imgX: 0,
-            imgY: 0,
-            hasBallImage: false
+            orientation: 'portrait', sfxEnabled: true, sfxVolume: 0.6, sensitivity: 1.0,
+            ballColor: '#ffffff', imgScale: 1.0, imgX: 0, imgY: 0, hasBallImage: false,
+            bgHomeFit: 'cover', bgHomeDim: 60, bgGameFit: 'cover', bgGameDim: 68,
+            hasHomeBg: false, hasGameBg: false
           },
-          stats: {
-            totalPlayTime: 0,
-            totalBlocksDestroyed: 0,
-            totalMisses: 0
-          }
+          stats: { totalPlayTime: 0, totalBlocksDestroyed: 0, totalMisses: 0 }
         };
       }
-
       function loadSaveData() {
         try {
           const raw = localStorage.getItem(SAVE_KEY);
@@ -1044,50 +798,63 @@
           const parsed = JSON.parse(raw);
           const def = createDefaultSave();
           return {
-            ...def,
-            ...parsed,
+            ...def, ...parsed,
             settings: { ...def.settings, ...(parsed.settings || {}), orientation: 'portrait' },
             stats: { ...def.stats, ...(parsed.stats || {}) },
             stageProgress: parsed.stageProgress || {},
+            customStages: Array.isArray(parsed.customStages) ? parsed.customStages : [],
             unlockedStages: Array.isArray(parsed.unlockedStages) && parsed.unlockedStages.length > 0
-              ? Array.from(new Set(['1-1', ...parsed.unlockedStages]))
-              : ['1-1']
+              ? Array.from(new Set(['1-1', ...parsed.unlockedStages])) : ['1-1']
           };
-        } catch (e) {
-          console.warn('Failed to parse save data, keeping default safely', e);
-          return createDefaultSave();
-        }
+        } catch (e) { return createDefaultSave(); }
       }
 
       let saveData = loadSaveData();
+      let bgHomeUrl = null, bgGameUrl = null, isTestPlay = false;
 
       function persistSave() {
-        try {
-          localStorage.setItem(SAVE_KEY, JSON.stringify(saveData));
-        } catch (e) {
-          console.warn('Save failed:', e);
+        try { localStorage.setItem(SAVE_KEY, JSON.stringify(saveData)); } catch (e) {}
+      }
+
+      function syncEditorUnlocksFromProgress() {
+        const sp = saveData.stageProgress || {};
+        if (!saveData.editorUnlocks) saveData.editorUnlocks = { hardBlock: false, bombBlock: false, starItem: false, editor: false };
+        if (sp['1-3'] && sp['1-3'].clears > 0) saveData.editorUnlocks.hardBlock = true;
+        if (sp['1-5'] && sp['1-5'].clears > 0) saveData.editorUnlocks.bombBlock = true;
+        if (sp['1-7'] && sp['1-7'].clears > 0) {
+          saveData.editorUnlocks.starItem = true;
+          saveData.editorUnlocks.editor = true;
+        }
+      }
+      syncEditorUnlocksFromProgress();
+
+      function applyBackgroundForScreen(screenName) {
+        const bgEl = document.getElementById('cosmic-bg');
+        const ovEl = document.getElementById('cosmic-overlay');
+        if (screenName === 'game') {
+          const fit = saveData.settings.bgGameFit || 'cover';
+          const dim = (saveData.settings.bgGameDim ?? 68) / 100;
+          bgEl.style.backgroundImage = bgGameUrl ? `url('${bgGameUrl}')` : `url('1000022465.png')`;
+          bgEl.style.backgroundSize = fit === 'center' ? 'auto' : fit;
+          ovEl.style.background = `rgba(4, 9, 24, ${dim})`;
+        } else {
+          const fit = saveData.settings.bgHomeFit || 'cover';
+          const dim = (saveData.settings.bgHomeDim ?? 60) / 100;
+          bgEl.style.backgroundImage = bgHomeUrl ? `url('${bgHomeUrl}')` : `url('1000022465.png')`;
+          bgEl.style.backgroundSize = fit === 'center' ? 'auto' : fit;
+          ovEl.style.background = `rgba(4, 9, 24, ${dim})`;
         }
       }
 
-      /* =====================================================================
-       * 4. WEB AUDIO API (Light Metallic Sounds + Heavy Iron Sound)
-       * ===================================================================== */
       class MetallicAudio {
-        constructor() {
-          this.ctx = null;
-          this.lastPlayed = {};
-        }
-
+        constructor() { this.ctx = null; this.lastPlayed = {}; }
         unlock() {
           if (!this.ctx) {
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
             if (AudioCtx) this.ctx = new AudioCtx();
           }
-          if (this.ctx && this.ctx.state === 'suspended') {
-            this.ctx.resume().catch(() => {});
-          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
         }
-
         canPlay(type, minIntervalMs = 35) {
           if (!saveData.settings.sfxEnabled || saveData.settings.sfxVolume <= 0) return false;
           const now = performance.now();
@@ -1095,219 +862,90 @@
           this.lastPlayed[type] = now;
           return true;
         }
-
         tone(freq, dur, type = 'triangle', gainScale = 0.25, slideTo = null) {
           if (!this.ctx) return;
           const now = this.ctx.currentTime;
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
+          const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
           osc.type = type;
           osc.frequency.setValueAtTime(freq, now);
           if (slideTo !== null) osc.frequency.exponentialRampToValueAtTime(Math.max(40, slideTo), now + dur);
-
           const vol = Math.min(0.6, saveData.settings.sfxVolume * gainScale);
           gain.gain.setValueAtTime(0.0001, now);
           gain.gain.linearRampToValueAtTime(vol, now + 0.005);
           gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-
-          osc.connect(gain);
-          gain.connect(this.ctx.destination);
-          osc.start(now);
-          osc.stop(now + dur + 0.02);
+          osc.connect(gain); gain.connect(this.ctx.destination);
+          osc.start(now); osc.stop(now + dur + 0.02);
         }
-
         play(event) {
           this.unlock();
           if (!this.ctx) return;
-          switch (event) {
-            case 'ui':
-              if (!this.canPlay('ui', 40)) return;
-              this.tone(980, 0.05, 'sine', 0.14, 1240);
-              break;
-            case 'wall':
-              if (!this.canPlay('wall', 40)) return;
-              this.tone(620, 0.06, 'triangle', 0.18, 420);
-              break;
-            case 'paddle':
-              if (!this.canPlay('paddle', 40)) return;
-              this.tone(420, 0.09, 'triangle', 0.24, 290);
-              this.tone(840, 0.045, 'sine', 0.10);
-              break;
-            case 'blockHit':
-              if (!this.canPlay('blockHit', 35)) return;
-              this.tone(1180, 0.065, 'triangle', 0.2, 820);
-              break;
-            case 'blockBreak':
-              if (!this.canPlay('blockBreak', 35)) return;
-              this.tone(1380, 0.09, 'sine', 0.22, 1860);
-              this.tone(880, 0.11, 'triangle', 0.14, 520);
-              break;
-            case 'hardHit':
-              if (!this.canPlay('hardHit', 45)) return;
-              this.tone(240, 0.16, 'square', 0.16, 175);
-              this.tone(510, 0.18, 'triangle', 0.24, 380);
-              this.tone(1090, 0.11, 'sine', 0.12, 840);
-              break;
-            case 'hardBreak':
-              if (!this.canPlay('hardBreak', 45)) return;
-              this.tone(190, 0.24, 'sawtooth', 0.18, 95);
-              this.tone(430, 0.22, 'triangle', 0.26, 220);
-              this.tone(1260, 0.18, 'sine', 0.16, 620);
-              break;
-            case 'itemSpawn':
-              if (!this.canPlay('itemSpawn', 60)) return;
-              this.tone(920, 0.08, 'sine', 0.16, 1320);
-              break;
-            case 'itemPickup':
-              if (!this.canPlay('itemPickup', 50)) return;
-              this.tone(740, 0.08, 'sine', 0.22, 1180);
-              setTimeout(() => this.tone(1180, 0.12, 'sine', 0.2, 1560), 60);
-              break;
-            case 'itemEnd':
-              if (!this.canPlay('itemEnd', 80)) return;
-              this.tone(520, 0.12, 'sine', 0.14, 320);
-              break;
-            case 'miss':
-              if (!this.canPlay('miss', 120)) return;
-              this.tone(280, 0.25, 'sawtooth', 0.2, 120);
-              break;
-            case 'bomb':
-              if (!this.canPlay('bomb', 100)) return;
-              this.tone(130, 0.32, 'sawtooth', 0.32, 42);
-              this.tone(220, 0.22, 'square', 0.20, 65);
-              break;
-            case 'starPickup':
-              if (!this.canPlay('starPickup', 80)) return;
-              this.tone(880, 0.10, 'sine', 0.24, 1320);
-              setTimeout(() => this.tone(1320, 0.12, 'triangle', 0.22, 1760), 65);
-              setTimeout(() => this.tone(1760, 0.18, 'sine', 0.20, 2200), 130);
-              break;
-            case 'starHit':
-              if (!this.canPlay('starHit', 55)) return;
-              this.tone(1560, 0.06, 'sine', 0.16, 2080);
-              break;
-            case 'clear':
-              if (!this.canPlay('clear', 200)) return;
-              [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-                setTimeout(() => this.tone(f, 0.24, 'triangle', 0.22), i * 85);
-              });
-              break;
-          }
+          if (event === 'ui' && this.canPlay('ui', 40)) this.tone(980, 0.05, 'sine', 0.14, 1240);
+          else if (event === 'wall' && this.canPlay('wall', 40)) this.tone(620, 0.06, 'triangle', 0.18, 420);
+          else if (event === 'paddle' && this.canPlay('paddle', 40)) { this.tone(420, 0.09, 'triangle', 0.24, 290); this.tone(840, 0.045, 'sine', 0.10); }
+          else if (event === 'blockBreak' && this.canPlay('blockBreak', 35)) this.tone(1380, 0.09, 'sine', 0.22, 1860);
+          else if (event === 'hardHit' && this.canPlay('hardHit', 45)) this.tone(240, 0.16, 'square', 0.16, 175);
+          else if (event === 'hardBreak' && this.canPlay('hardBreak', 45)) this.tone(190, 0.24, 'sawtooth', 0.18, 95);
+          else if (event === 'itemSpawn' && this.canPlay('itemSpawn', 60)) this.tone(920, 0.08, 'sine', 0.16, 1320);
+          else if (event === 'itemPickup' && this.canPlay('itemPickup', 50)) this.tone(740, 0.08, 'sine', 0.22, 1180);
+          else if (event === 'itemEnd' && this.canPlay('itemEnd', 80)) this.tone(520, 0.12, 'sine', 0.14, 320);
+          else if (event === 'miss' && this.canPlay('miss', 120)) this.tone(280, 0.25, 'sawtooth', 0.2, 120);
+          else if (event === 'bomb' && this.canPlay('bomb', 100)) this.tone(130, 0.32, 'sawtooth', 0.32, 42);
+          else if (event === 'starPickup' && this.canPlay('starPickup', 80)) this.tone(880, 0.10, 'sine', 0.24, 1320);
+          else if (event === 'starHit' && this.canPlay('starHit', 55)) this.tone(1560, 0.06, 'sine', 0.16, 2080);
+          else if (event === 'clear' && this.canPlay('clear', 200)) [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => setTimeout(() => this.tone(f, 0.24, 'triangle', 0.22), i * 85));
         }
       }
-
       const audio = new MetallicAudio();
 
-      /* =====================================================================
-       * 5. GAME STATE & CORE ENGINE
-       * ===================================================================== */
       const canvas = document.getElementById('game-canvas');
       const ctx = canvas.getContext('2d');
       const canvasWrapper = document.getElementById('canvas-wrapper');
-
-      let ballImageObj = null;
-
-      let mode = 'home';
-      let currentStage = STAGES[0];
-      let blocks = [];
-      let items = [];
-      let explosions = [];
-      let activeEffects = {
-        paddleExpand: 0,
-        paddleShrink: 0,
-        speed2x: 0,
-        speed4x: 0,
-        starPower: 0
-      };
-      const STAR_POWER_DURATION = 10; // seconds
-      let starHitCooldown = {}; // prevents hitting same block multiple times during pass-through
-
-      let paddle = {
-        cx: 0.5,
-        y: 0.90,
-        baseW: 0.21
-      };
-
-      let ball = {
-        x: 0.5,
-        y: 0.86,
-        vx: 0,
-        vy: 0,
-        rNorm: 0.020,
-        waitingLaunch: true,
-        baseSpeed: 0.52
-      };
-
-      let score = 0;
-      let misses = 0;
-      let itemsUsed = 0;
-      let elapsedSec = 0;
-      let destroyedThisStage = 0;
-
-      let isPointerDown = false;
-      let pointerStart = { x: 0, y: 0 };
-      let pointerCurr = { x: 0, y: 0 };
-      let paddleDragLastX = 0;
-
-      let rafId = null;
-      let lastFrameTime = 0;
-      let accumulator = 0;
+      let ballImageObj = null, mode = 'home', currentStage = STAGES[0];
+      let blocks = [], items = [], explosions = [], starHitCooldown = {};
+      let activeEffects = { paddleExpand: 0, paddleShrink: 0, speed2x: 0, speed4x: 0, starPower: 0 };
+      const STAR_POWER_DURATION = 10;
+      let paddle = { cx: 0.5, y: 0.90, baseW: 0.21 };
+      let ball = { x: 0.5, y: 0.86, vx: 0, vy: 0, waitingLaunch: true, baseSpeed: 0.52 };
+      let score = 0, misses = 0, itemsUsed = 0, elapsedSec = 0, destroyedThisStage = 0;
+      let isPointerDown = false, pointerStart = { x: 0, y: 0 }, pointerCurr = { x: 0, y: 0 }, paddleDragLastX = 0;
+      let rafId = null, lastFrameTime = 0, accumulator = 0;
       const FIXED_DT = 1 / 120;
 
       function showToast(msg) {
         const container = document.getElementById('toast-container');
         const el = document.createElement('div');
-        el.className = 'toast-item';
-        el.textContent = msg;
+        el.className = 'toast-item'; el.textContent = msg;
         container.appendChild(el);
         setTimeout(() => el.remove(), 2700);
       }
-
       function formatTime(sec) {
         const total = Math.max(0, Math.floor(sec));
-        const m = Math.floor(total / 60);
-        const s = total % 60;
-        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
       }
-
       function getCurrentPaddleWidthRatio() {
         let w = paddle.baseW;
         if (activeEffects.paddleExpand > 0) w *= 1.5;
         else if (activeEffects.paddleShrink > 0) w *= 0.7;
         return Math.min(0.6, Math.max(0.08, w));
       }
-
       function getCurrentSpeedMultiplier() {
         if (activeEffects.speed4x > 0) return 4;
         if (activeEffects.speed2x > 0) return 2;
         return 1;
       }
-
-      function getBallRadiusPx() {
-        return Math.max(6, Math.min(canvas.width, canvas.height) * 0.024);
-      }
-
+      function getBallRadiusPx() { return Math.max(6, Math.min(canvas.width, canvas.height) * 0.024); }
       function getPaddleRectPx() {
-        const w = getCurrentPaddleWidthRatio() * canvas.width;
-        const h = Math.max(12, canvas.height * 0.025);
-        const x = paddle.cx * canvas.width - w / 2;
-        const y = paddle.y * canvas.height - h / 2;
-        return { x, y, w, h };
+        const w = getCurrentPaddleWidthRatio() * canvas.width, h = Math.max(12, canvas.height * 0.025);
+        return { x: paddle.cx * canvas.width - w / 2, y: paddle.y * canvas.height - h / 2, w, h };
       }
-
       function resetBallOnPaddle(hintText) {
-        ball.waitingLaunch = true;
-        ball.vx = 0;
-        ball.vy = 0;
-        const r = getBallRadiusPx();
-        const pr = getPaddleRectPx();
-        ball.x = paddle.cx;
-        ball.y = (pr.y - r - 2) / Math.max(1, canvas.height);
+        ball.waitingLaunch = true; ball.vx = 0; ball.vy = 0;
+        const r = getBallRadiusPx(), pr = getPaddleRectPx();
+        ball.x = paddle.cx; ball.y = (pr.y - r - 2) / Math.max(1, canvas.height);
         const hintEl = document.getElementById('canvas-hint');
         hintEl.textContent = hintText || '画面をタップして、スワイプした方向に球を発射してください';
         hintEl.classList.remove('hidden');
       }
-
       function resizeCanvas() {
         const rect = canvasWrapper.getBoundingClientRect();
         if (rect.width <= 0 || rect.height <= 0) return;
@@ -1315,69 +953,40 @@
         canvas.width = Math.round(rect.width * dpr);
         canvas.height = Math.round(rect.height * dpr);
         if (ball.waitingLaunch) {
-          const r = getBallRadiusPx();
-          const pr = getPaddleRectPx();
-          ball.x = paddle.cx;
-          ball.y = (pr.y - r - 2) / Math.max(1, canvas.height);
+          const r = getBallRadiusPx(), pr = getPaddleRectPx();
+          ball.x = paddle.cx; ball.y = (pr.y - r - 2) / Math.max(1, canvas.height);
         }
         renderGame();
       }
-
       function applyOrientation() {
-        const gameScreen = document.getElementById('screen-game');
-        const badge = document.getElementById('home-orientation-badge');
-        saveData.settings.orientation = 'portrait';
-        gameScreen.classList.add('game-shell-portrait');
-        badge.textContent = '縦画面';
+        document.getElementById('screen-game').classList.add('game-shell-portrait');
+        document.getElementById('home-orientation-badge').textContent = '縦画面';
         setTimeout(resizeCanvas, 30);
       }
 
-      /* =====================================================================
-       * 6. START / SAVE / RESUME STAGE LOGIC
-       * ===================================================================== */
-      function startNewStage(stageId) {
-        const found = STAGES.find(s => s.id === stageId) || STAGES[0];
+      function startNewStage(stageId, customStageObj = null, testMode = false) {
+        isTestPlay = !!testMode;
+        const found = customStageObj || STAGES.find(s => s.id === stageId) || STAGES[0];
         currentStage = found;
-        blocks = buildStageBlocks(found);
-        items = [];
-        explosions = [];
-        starHitCooldown = {};
+        blocks = customStageObj ? customStageObj.blocks.map(b => ({ ...b, destroyed: false })) : buildStageBlocks(found);
+        items = []; explosions = []; starHitCooldown = {};
         activeEffects = { paddleExpand: 0, paddleShrink: 0, speed2x: 0, speed4x: 0, starPower: 0 };
-        paddle.cx = 0.5;
-        paddle.y = 0.90;
-        paddle.baseW = found.paddleWidthRatio;
-        ball.baseSpeed = found.baseBallSpeed;
-        score = 0;
-        misses = 0;
-        itemsUsed = 0;
-        elapsedSec = 0;
-        destroyedThisStage = 0;
-
+        paddle.cx = 0.5; paddle.y = 0.90; paddle.baseW = found.paddleWidthRatio || 0.20;
+        ball.baseSpeed = found.baseBallSpeed || 0.55;
+        score = 0; misses = 0; itemsUsed = 0; elapsedSec = 0; destroyedThisStage = 0;
+        document.getElementById('btn-game-home-label').textContent = isTestPlay ? '編集に戻る' : 'ホームへ戻る';
         showScreen('game');
         applyOrientation();
-        resetBallOnPaddle('画面をタップして、スワイプした方向に球を発射してください');
-        updateHUD();
-        closeAllModals();
-        mode = 'playing';
-        lastFrameTime = performance.now();
-        startLoop();
+        resetBallOnPaddle(isTestPlay ? '【テストプレイ】スワイプして発射' : '画面をタップして、スワイプした方向に球を発射してください');
+        updateHUD(); closeAllModals(); mode = 'playing'; lastFrameTime = performance.now(); startLoop();
       }
 
       function saveInProgressState() {
-        if (!currentStage) return;
+        if (!currentStage || isTestPlay) return;
         saveData.inProgress = {
-          stageId: currentStage.id,
-          blocks: blocks.map(b => ({ ...b })),
-          items: items.map(it => ({ ...it })),
-          activeEffects: { ...activeEffects },
-          paddle: { ...paddle },
-          ball: { ...ball },
-          score,
-          misses,
-          itemsUsed,
-          elapsedSec,
-          destroyedThisStage,
-          savedAt: Date.now()
+          stageId: currentStage.id, blocks: blocks.map(b => ({ ...b })), items: items.map(it => ({ ...it })),
+          activeEffects: { ...activeEffects }, paddle: { ...paddle }, ball: { ...ball },
+          score, misses, itemsUsed, elapsedSec, destroyedThisStage, savedAt: Date.now()
         };
         persistSave();
       }
@@ -1385,128 +994,47 @@
       function resumeSavedStage() {
         const ip = saveData.inProgress;
         if (!ip) return startNewStage('1-1');
+        isTestPlay = false;
         currentStage = STAGES.find(s => s.id === ip.stageId) || STAGES[0];
-        blocks = ip.blocks;
-        items = ip.items || [];
-        explosions = [];
-        starHitCooldown = {};
-        activeEffects = {
-          paddleExpand: 0,
-          paddleShrink: 0,
-          speed2x: 0,
-          speed4x: 0,
-          starPower: 0,
-          ...(ip.activeEffects || {})
-        };
-        paddle = ip.paddle;
-        ball = ip.ball;
-        score = ip.score || 0;
-        misses = ip.misses || 0;
-        itemsUsed = ip.itemsUsed || 0;
-        elapsedSec = ip.elapsedSec || 0;
-        destroyedThisStage = ip.destroyedThisStage || 0;
-
-        showScreen('game');
-        applyOrientation();
-        const hintEl = document.getElementById('canvas-hint');
-        if (ball.waitingLaunch) {
-          hintEl.textContent = '画面をタップして、スワイプした方向に球を発射してください';
-          hintEl.classList.remove('hidden');
-        } else {
-          hintEl.classList.add('hidden');
-        }
-        updateHUD();
-        closeAllModals();
-        mode = 'playing';
-        lastFrameTime = performance.now();
-        startLoop();
+        blocks = ip.blocks; items = ip.items || []; explosions = []; starHitCooldown = {};
+        activeEffects = { paddleExpand: 0, paddleShrink: 0, speed2x: 0, speed4x: 0, starPower: 0, ...(ip.activeEffects || {}) };
+        paddle = ip.paddle; ball = ip.ball;
+        score = ip.score || 0; misses = ip.misses || 0; itemsUsed = ip.itemsUsed || 0; elapsedSec = ip.elapsedSec || 0; destroyedThisStage = ip.destroyedThisStage || 0;
+        document.getElementById('btn-game-home-label').textContent = 'ホームへ戻る';
+        showScreen('game'); applyOrientation();
+        if (ball.waitingLaunch) document.getElementById('canvas-hint').classList.remove('hidden');
+        else document.getElementById('canvas-hint').classList.add('hidden');
+        updateHUD(); closeAllModals(); mode = 'playing'; lastFrameTime = performance.now(); startLoop();
       }
 
-      /* =====================================================================
-       * 7. COLLISION DETECTION & PHYSICS (Circle vs AABB & 45° OBB Diamond)
-       * ===================================================================== */
       function getBlockPixelRect(b) {
         if (b.shape === 'diamond') {
           const side = b.w * Math.min(canvas.width, canvas.height);
-          return {
-            cx: b.cx * canvas.width,
-            cy: b.cy * canvas.height,
-            w: side,
-            h: side,
-            angle: b.angle
-          };
+          return { cx: b.cx * canvas.width, cy: b.cy * canvas.height, w: side, h: side, angle: b.angle };
         }
-        return {
-          cx: b.cx * canvas.width,
-          cy: b.cy * canvas.height,
-          w: b.w * canvas.width,
-          h: b.h * canvas.height,
-          angle: 0
-        };
+        return { cx: b.cx * canvas.width, cy: b.cy * canvas.height, w: b.w * canvas.width, h: b.h * canvas.height, angle: 0 };
       }
 
       function collideCircleOBB(bx, by, r, rect) {
-        const dx = bx - rect.cx;
-        const dy = by - rect.cy;
-        const cos = Math.cos(-rect.angle);
-        const sin = Math.sin(-rect.angle);
-        const localX = dx * cos - dy * sin;
-        const localY = dx * sin + dy * cos;
-
-        const hw = rect.w / 2;
-        const hh = rect.h / 2;
-        const closestX = Math.max(-hw, Math.min(hw, localX));
-        const closestY = Math.max(-hh, Math.min(hh, localY));
-
-        const distX = localX - closestX;
-        const distY = localY - closestY;
-        const distSq = distX * distX + distY * distY;
-
+        const dx = bx - rect.cx, dy = by - rect.cy;
+        const cos = Math.cos(-rect.angle), sin = Math.sin(-rect.angle);
+        const localX = dx * cos - dy * sin, localY = dx * sin + dy * cos;
+        const hw = rect.w / 2, hh = rect.h / 2;
+        const closestX = Math.max(-hw, Math.min(hw, localX)), closestY = Math.max(-hh, Math.min(hh, localY));
+        const distX = localX - closestX, distY = localY - closestY, distSq = distX * distX + distY * distY;
         if (distSq > r * r) return null;
-
         let lnx = 0, lny = 0, pen = 0;
-        if (distSq > 0.0001) {
-          const dist = Math.sqrt(distSq);
-          lnx = distX / dist;
-          lny = distY / dist;
-          pen = r - dist;
-        } else {
-          const px = hw - Math.abs(localX);
-          const py = hh - Math.abs(localY);
-          if (px < py) {
-            lnx = localX >= 0 ? 1 : -1;
-            pen = px + r;
-          } else {
-            lny = localY >= 0 ? 1 : -1;
-            pen = py + r;
-          }
-        }
-
-        const wCos = Math.cos(rect.angle);
-        const wSin = Math.sin(rect.angle);
-        return {
-          nx: lnx * wCos - lny * wSin,
-          ny: lnx * wSin + lny * wCos,
-          pen
-        };
+        if (distSq > 0.0001) { const dist = Math.sqrt(distSq); lnx = distX / dist; lny = distY / dist; pen = r - dist; }
+        else { const px = hw - Math.abs(localX), py = hh - Math.abs(localY); if (px < py) { lnx = localX >= 0 ? 1 : -1; pen = px + r; } else { lny = localY >= 0 ? 1 : -1; pen = py + r; } }
+        const wCos = Math.cos(rect.angle), wSin = Math.sin(rect.angle);
+        return { nx: lnx * wCos - lny * wSin, ny: lnx * wSin + lny * wCos, pen };
       }
 
       function spawnItem(nx, ny) {
         const r = Math.random();
-        const starRate = currentStage.starItemDropRate !== undefined ? currentStage.starItemDropRate : 0.03;
-        const normalRate = currentStage.itemDropRate !== undefined ? currentStage.itemDropRate : 0.05;
-        if (r < starRate) {
-          items.push({
-            type: 'starPower',
-            label: '★',
-            color: '#facc15',
-            x: nx,
-            y: ny,
-            vy: 0.22
-          });
-          audio.play('itemSpawn');
-          return;
-        }
+        const starRate = currentStage.starItemDropRate ?? 0.03;
+        const normalRate = currentStage.itemDropRate ?? 0.05;
+        if (r < starRate) { items.push({ type: 'starPower', label: '★', color: '#facc15', x: nx, y: ny, vy: 0.22 }); audio.play('itemSpawn'); return; }
         if (r < starRate + normalRate) {
           const types = [
             { type: 'paddleExpand', label: '拡大', color: '#10b981' },
@@ -1514,69 +1042,31 @@
             { type: 'speed2x', label: '2倍速', color: '#f59e0b' },
             { type: 'speed4x', label: '4倍速', color: '#ef4444' }
           ];
-          const chosen = types[Math.floor(Math.random() * types.length)];
-          items.push({
-            ...chosen,
-            x: nx,
-            y: ny,
-            vy: 0.22
-          });
+          items.push({ ...types[Math.floor(Math.random() * types.length)], x: nx, y: ny, vy: 0.22 });
           audio.play('itemSpawn');
         }
       }
 
       function applyItemEffect(type) {
         itemsUsed++;
-        if (type === 'starPower') {
-          activeEffects.starPower = STAR_POWER_DURATION;
-          audio.play('starPickup');
-          showToast(`STAR POWER (${STAR_POWER_DURATION}秒)`);
-          return;
-        }
+        if (type === 'starPower') { activeEffects.starPower = currentStage.starDuration || STAR_POWER_DURATION; audio.play('starPickup'); showToast(`STAR POWER (${activeEffects.starPower}秒)`); return; }
         audio.play('itemPickup');
-        if (type === 'paddleExpand') {
-          activeEffects.paddleExpand = 15;
-          activeEffects.paddleShrink = 0;
-          showToast('パドル拡大 (15秒)');
-        } else if (type === 'paddleShrink') {
-          activeEffects.paddleShrink = 15;
-          activeEffects.paddleExpand = 0;
-          showToast('パドル縮小 (15秒)');
-        } else if (type === 'speed2x') {
-          activeEffects.speed2x = 10;
-          showToast('球の速度2倍 (10秒)');
-        } else if (type === 'speed4x') {
-          activeEffects.speed4x = 5;
-          showToast('球の速度4倍 (5秒)');
-        }
+        if (type === 'paddleExpand') { activeEffects.paddleExpand = 15; activeEffects.paddleShrink = 0; showToast('パドル拡大 (15秒)'); }
+        else if (type === 'paddleShrink') { activeEffects.paddleShrink = 15; activeEffects.paddleExpand = 0; showToast('パドル縮小 (15秒)'); }
+        else if (type === 'speed2x') { activeEffects.speed2x = 10; showToast('球の速度2倍 (10秒)'); }
+        else if (type === 'speed4x') { activeEffects.speed4x = 5; showToast('球の速度4倍 (5秒)'); }
       }
 
       function triggerBombExplosion(bombBlock) {
         if (bombBlock.destroyed) return;
-        bombBlock.destroyed = true;
-        destroyedThisStage++;
-        saveData.stats.totalBlocksDestroyed++;
-        score += 200;
+        bombBlock.destroyed = true; destroyedThisStage++; saveData.stats.totalBlocksDestroyed++; score += 200;
         audio.play('bomb');
-        explosions.push({
-          cx: bombBlock.cx,
-          cy: bombBlock.cy,
-          elapsed: 0,
-          duration: 0.45
-        });
-
-        // Destroy 8 surrounding adjacent blocks (no item spawn / no chain bombs)
+        explosions.push({ cx: bombBlock.cx, cy: bombBlock.cy, elapsed: 0, duration: 0.45 });
         if (bombBlock.row !== undefined && bombBlock.col !== undefined) {
           for (const other of blocks) {
-            if (other.destroyed || other.id === bombBlock.id) continue;
-            if (other.row === undefined || other.col === undefined) continue;
-            const dr = Math.abs(other.row - bombBlock.row);
-            const dc = Math.abs(other.col - bombBlock.col);
-            if (dr <= 1 && dc <= 1) {
-              other.destroyed = true;
-              destroyedThisStage++;
-              saveData.stats.totalBlocksDestroyed++;
-              score += 100;
+            if (other.destroyed || other.id === bombBlock.id || other.row === undefined) continue;
+            if (Math.abs(other.row - bombBlock.row) <= 1 && Math.abs(other.col - bombBlock.col) <= 1) {
+              other.destroyed = true; destroyedThisStage++; saveData.stats.totalBlocksDestroyed++; score += 100;
             }
           }
         }
@@ -1584,207 +1074,85 @@
 
       function stepPhysics(dt) {
         if (mode !== 'playing') return;
+        elapsedSec += dt; saveData.stats.totalPlayTime += dt;
+        for (let i = explosions.length - 1; i >= 0; i--) { explosions[i].elapsed += dt; if (explosions[i].elapsed >= explosions[i].duration) explosions.splice(i, 1); }
+        Object.keys(starHitCooldown).forEach(k => { starHitCooldown[k] -= dt; if (starHitCooldown[k] <= 0) delete starHitCooldown[k]; });
+        Object.keys(activeEffects).forEach(k => { if (activeEffects[k] > 0) { activeEffects[k] -= dt; if (activeEffects[k] <= 0) { activeEffects[k] = 0; audio.play('itemEnd'); } } });
 
-        elapsedSec += dt;
-        saveData.stats.totalPlayTime += dt;
-
-        // Update explosion visuals
-        for (let i = explosions.length - 1; i >= 0; i--) {
-          explosions[i].elapsed += dt;
-          if (explosions[i].elapsed >= explosions[i].duration) {
-            explosions.splice(i, 1);
-          }
-        }
-
-        // Update star-hit per-block cooldowns
-        Object.keys(starHitCooldown).forEach(k => {
-          starHitCooldown[k] -= dt;
-          if (starHitCooldown[k] <= 0) delete starHitCooldown[k];
-        });
-
-        Object.keys(activeEffects).forEach(k => {
-          if (activeEffects[k] > 0) {
-            activeEffects[k] -= dt;
-            if (activeEffects[k] <= 0) {
-              activeEffects[k] = 0;
-              audio.play('itemEnd');
-            }
-          }
-        });
-
-        const w = canvas.width;
-        const h = canvas.height;
-        const pr = getPaddleRectPx();
-
+        const w = canvas.width, h = canvas.height, pr = getPaddleRectPx();
         for (let i = items.length - 1; i >= 0; i--) {
-          const it = items[i];
-          it.y += it.vy * dt;
-          const ix = it.x * w;
-          const iy = it.y * h;
-          const ir = Math.max(12, Math.min(w, h) * 0.032);
-          if (ix + ir >= pr.x && ix - ir <= pr.x + pr.w && iy + ir >= pr.y && iy - ir <= pr.y + pr.h) {
-            applyItemEffect(it.type);
-            items.splice(i, 1);
-            continue;
-          }
+          const it = items[i]; it.y += it.vy * dt;
+          const ix = it.x * w, iy = it.y * h, ir = Math.max(12, Math.min(w, h) * 0.032);
+          if (ix + ir >= pr.x && ix - ir <= pr.x + pr.w && iy + ir >= pr.y && iy - ir <= pr.y + pr.h) { applyItemEffect(it.type); items.splice(i, 1); continue; }
           if (it.y > 1.08) items.splice(i, 1);
         }
 
         if (ball.waitingLaunch) return;
-
-        const r = getBallRadiusPx();
-        const mult = getCurrentSpeedMultiplier();
-        const targetSpeedPx = ball.baseSpeed * Math.min(w, h) * mult;
-
-        const substeps = mult >= 4 ? 8 : (mult >= 2 ? 4 : 2);
-        const subDt = dt / substeps;
+        const r = getBallRadiusPx(), mult = getCurrentSpeedMultiplier(), targetSpeedPx = ball.baseSpeed * Math.min(w, h) * mult;
+        const substeps = mult >= 4 ? 8 : (mult >= 2 ? 4 : 2), subDt = dt / substeps;
 
         for (let s = 0; s < substeps; s++) {
-          let bx = ball.x * w + ball.vx * targetSpeedPx * subDt;
-          let by = ball.y * h + ball.vy * targetSpeedPx * subDt;
-
-          if (bx - r < 0) {
-            bx = r;
-            ball.vx = Math.abs(ball.vx);
-            audio.play('wall');
-          } else if (bx + r > w) {
-            bx = w - r;
-            ball.vx = -Math.abs(ball.vx);
-            audio.play('wall');
-          }
-          if (by - r < 0) {
-            by = r;
-            ball.vy = Math.abs(ball.vy);
-            audio.play('wall');
-          }
-
+          let bx = ball.x * w + ball.vx * targetSpeedPx * subDt, by = ball.y * h + ball.vy * targetSpeedPx * subDt;
+          if (bx - r < 0) { bx = r; ball.vx = Math.abs(ball.vx); audio.play('wall'); }
+          else if (bx + r > w) { bx = w - r; ball.vx = -Math.abs(ball.vx); audio.play('wall'); }
+          if (by - r < 0) { by = r; ball.vy = Math.abs(ball.vy); audio.play('wall'); }
           if (by - r > h) {
-            misses++;
-            saveData.stats.totalMisses++;
-            activeEffects.speed2x = 0;
-            activeEffects.speed4x = 0;
-            audio.play('miss');
-            resetBallOnPaddle('ミス！もう一度発射してください');
-            persistSave();
-            return;
+            misses++; saveData.stats.totalMisses++; activeEffects.speed2x = 0; activeEffects.speed4x = 0;
+            audio.play('miss'); resetBallOnPaddle('ミス！もう一度発射してください'); persistSave(); return;
           }
-
           if (ball.vy > 0 && bx + r >= pr.x && bx - r <= pr.x + pr.w && by + r >= pr.y && by - r <= pr.y + pr.h) {
             by = pr.y - r - 0.5;
-            const hitOffset = ((bx - (pr.x + pr.w / 2)) / (pr.w / 2));
-            const maxAngle = (68 * Math.PI) / 180;
-            const bounceAngle = hitOffset * maxAngle;
-            ball.vx = Math.sin(bounceAngle);
-            ball.vy = -Math.cos(bounceAngle);
-            audio.play('paddle');
+            const bounceAngle = ((bx - (pr.x + pr.w / 2)) / (pr.w / 2)) * ((68 * Math.PI) / 180);
+            ball.vx = Math.sin(bounceAngle); ball.vy = -Math.cos(bounceAngle); audio.play('paddle');
           }
-
           for (let i = 0; i < blocks.length; i++) {
-            const b = blocks[i];
-            if (b.destroyed) continue;
-            const rect = getBlockPixelRect(b);
-            const col = collideCircleOBB(bx, by, r, rect);
-            if (col) {
-              const isStar = activeEffects.starPower > 0;
-              if (isStar) {
-                // Pass-through mode: no bounce, cooldown prevents multi-hit inside same block
-                if (starHitCooldown[b.id]) continue;
-                starHitCooldown[b.id] = 0.25;
-                if (b.type === 'bomb') {
-                  triggerBombExplosion(b);
-                } else {
-                  b.hp--;
-                  if (b.hp <= 0) {
-                    b.destroyed = true;
-                    destroyedThisStage++;
-                    saveData.stats.totalBlocksDestroyed++;
-                    score += b.type === 'hard' ? 300 : 100;
-                    audio.play('starHit');
-                    spawnItem(b.cx, b.cy);
-                  } else {
-                    score += 50;
-                    audio.play('hardHit');
-                  }
-                }
-                continue;
-              }
-
-              // Normal reflection
-              bx += col.nx * (col.pen + 0.5);
-              by += col.ny * (col.pen + 0.5);
-              const dot = ball.vx * col.nx + ball.vy * col.ny;
-              if (dot < 0) {
-                ball.vx = ball.vx - 2 * dot * col.nx;
-                ball.vy = ball.vy - 2 * dot * col.ny;
-                const mag = Math.hypot(ball.vx, ball.vy) || 1;
-                ball.vx /= mag;
-                ball.vy /= mag;
-              }
-              if (b.type === 'bomb') {
-                triggerBombExplosion(b);
-              } else {
-                b.hp--;
-                if (b.hp <= 0) {
-                  b.destroyed = true;
-                  destroyedThisStage++;
-                  saveData.stats.totalBlocksDestroyed++;
-                  score += b.type === 'hard' ? 300 : 100;
-                  audio.play(b.type === 'hard' ? 'hardBreak' : 'blockBreak');
-                  spawnItem(b.cx, b.cy);
-                } else {
-                  score += 50;
-                  audio.play('hardHit');
-                }
-              }
-              break;
+            const b = blocks[i]; if (b.destroyed) continue;
+            const col = collideCircleOBB(bx, by, r, getBlockPixelRect(b));
+            if (!col) continue;
+            const isStar = activeEffects.starPower > 0;
+            if (isStar) {
+              if (starHitCooldown[b.id]) continue;
+              starHitCooldown[b.id] = 0.25;
+              if (b.type === 'bomb') triggerBombExplosion(b);
+              else { b.hp--; if (b.hp <= 0) { b.destroyed = true; destroyedThisStage++; saveData.stats.totalBlocksDestroyed++; score += b.type === 'hard' ? 300 : 100; audio.play('starHit'); spawnItem(b.cx, b.cy); } else { score += 50; audio.play('hardHit'); } }
+              continue;
             }
+            bx += col.nx * (col.pen + 0.5); by += col.ny * (col.pen + 0.5);
+            const dot = ball.vx * col.nx + ball.vy * col.ny;
+            if (dot < 0) { ball.vx -= 2 * dot * col.nx; ball.vy -= 2 * dot * col.ny; const mag = Math.hypot(ball.vx, ball.vy) || 1; ball.vx /= mag; ball.vy /= mag; }
+            if (b.type === 'bomb') triggerBombExplosion(b);
+            else { b.hp--; if (b.hp <= 0) { b.destroyed = true; destroyedThisStage++; saveData.stats.totalBlocksDestroyed++; score += b.type === 'hard' ? 300 : 100; audio.play(b.type === 'hard' ? 'hardBreak' : 'blockBreak'); spawnItem(b.cx, b.cy); } else { score += 50; audio.play('hardHit'); } }
+            break;
           }
-
-          ball.x = bx / w;
-          ball.y = by / h;
+          ball.x = bx / w; ball.y = by / h;
         }
-
-        const remaining = blocks.filter(b => !b.destroyed).length;
-        if (remaining === 0) {
-          handleStageClear();
-        }
+        if (blocks.filter(b => !b.destroyed).length === 0) handleStageClear();
       }
 
       function handleStageClear() {
-        mode = 'clear';
-        audio.play('clear');
-        document.getElementById('canvas-hint').classList.add('hidden');
-
+        mode = 'clear'; audio.play('clear'); document.getElementById('canvas-hint').classList.add('hidden');
+        if (isTestPlay) {
+          showToast('テストプレイ完了！（記録は保存されません）');
+          isTestPlay = false; showScreen('editor'); return;
+        }
         let earnedStars = 1;
         if (itemsUsed === 0) earnedStars = 3;
         else if (misses === 0) earnedStars = 2;
 
         const sid = currentStage.id;
-        if (!saveData.stageProgress[sid]) {
-          saveData.stageProgress[sid] = { bestStars: 0, bestTime: null, clears: 0, records: [] };
-        }
+        if (!saveData.stageProgress[sid]) saveData.stageProgress[sid] = { bestStars: 0, bestTime: null, clears: 0, records: [] };
         const sp = saveData.stageProgress[sid];
         sp.clears++;
         if (earnedStars > sp.bestStars) sp.bestStars = earnedStars;
         if (sp.bestTime === null || elapsedSec < sp.bestTime) sp.bestTime = elapsedSec;
-        sp.records.push({
-          name: saveData.playerName,
-          time: elapsedSec,
-          stars: earnedStars,
-          misses,
-          items: itemsUsed,
-          ts: Date.now()
-        });
+        sp.records.push({ name: saveData.playerName, time: elapsedSec, stars: earnedStars, misses, items: itemsUsed, ts: Date.now() });
         sp.records.sort((a, b) => a.time - b.time);
 
         const idx = STAGES.findIndex(s => s.id === sid);
         const nextStage = idx >= 0 && idx + 1 < STAGES.length ? STAGES[idx + 1] : null;
-        if (nextStage && !saveData.unlockedStages.includes(nextStage.id)) {
-          saveData.unlockedStages.push(nextStage.id);
-        }
-
-        saveData.inProgress = null;
-        persistSave();
+        if (nextStage && !saveData.unlockedStages.includes(nextStage.id)) saveData.unlockedStages.push(nextStage.id);
+        syncEditorUnlocksFromProgress();
+        saveData.inProgress = null; persistSave();
 
         document.getElementById('clear-stage-label').textContent = `ステージ${currentStage.number} (${currentStage.name})`;
         document.getElementById('clear-stars-display').textContent = '★'.repeat(earnedStars) + '☆'.repeat(3 - earnedStars);
@@ -1795,227 +1163,71 @@
         document.getElementById('clear-best-stars').textContent = '★'.repeat(sp.bestStars) + '☆'.repeat(3 - sp.bestStars);
 
         const nextBtn = document.getElementById('btn-clear-next');
-        if (nextStage) {
-          nextBtn.classList.remove('hidden');
-          nextBtn.onclick = () => { audio.play('ui'); startNewStage(nextStage.id); };
-        } else {
-          nextBtn.classList.add('hidden');
-        }
-
-        openModal('modal-clear');
-        updateHomeSummary();
+        if (nextStage) { nextBtn.classList.remove('hidden'); nextBtn.onclick = () => { audio.play('ui'); startNewStage(nextStage.id); }; }
+        else nextBtn.classList.add('hidden');
+        openModal('modal-clear'); updateHomeSummary();
       }
 
-      /* =====================================================================
-       * 8. RENDERING
-       * ===================================================================== */
       function drawRoundedRect(c, x, y, w, h, r) {
         const rr = Math.min(r, w / 2, h / 2);
-        c.beginPath();
-        c.moveTo(x + rr, y);
-        c.arcTo(x + w, y, x + w, y + h, rr);
-        c.arcTo(x + w, y + h, x, y + h, rr);
-        c.arcTo(x, y + h, x, y, rr);
-        c.arcTo(x, y, x + w, y, rr);
-        c.closePath();
+        c.beginPath(); c.moveTo(x + rr, y);
+        c.arcTo(x + w, y, x + w, y + h, rr); c.arcTo(x + w, y + h, x, y + h, rr);
+        c.arcTo(x, y + h, x, y, rr); c.arcTo(x, y, x + w, y, rr); c.closePath();
       }
 
       function renderGame() {
-        const w = canvas.width;
-        const h = canvas.height;
+        const w = canvas.width, h = canvas.height;
         ctx.clearRect(0, 0, w, h);
-
         for (const b of blocks) {
           if (b.destroyed) continue;
           const rect = getBlockPixelRect(b);
-          ctx.save();
-          ctx.translate(rect.cx, rect.cy);
-          if (rect.angle) ctx.rotate(rect.angle);
-
-          const x = -rect.w / 2;
-          const y = -rect.h / 2;
+          ctx.save(); ctx.translate(rect.cx, rect.cy); if (rect.angle) ctx.rotate(rect.angle);
+          const x = -rect.w / 2, y = -rect.h / 2;
           drawRoundedRect(ctx, x, y, rect.w, rect.h, b.shape === 'diamond' ? 4 : 5);
-
-          if (b.type === 'hard') {
-            const grad = ctx.createLinearGradient(x, y, x + rect.w, y + rect.h);
-            if (b.hp === 3) {
-              grad.addColorStop(0, '#94a3b8');
-              grad.addColorStop(0.5, '#475569');
-              grad.addColorStop(1, '#1e293b');
-            } else if (b.hp === 2) {
-              grad.addColorStop(0, '#64748b');
-              grad.addColorStop(0.5, '#334155');
-              grad.addColorStop(1, '#0f172a');
-            } else {
-              grad.addColorStop(0, '#475569');
-              grad.addColorStop(0.5, '#1e293b');
-              grad.addColorStop(1, '#020617');
-            }
-            ctx.fillStyle = grad;
-            ctx.fill();
-            ctx.lineWidth = 2;
-            ctx.strokeStyle = b.hp === 3 ? '#cbd5e1' : (b.hp === 2 ? '#94a3b8' : '#f59e0b');
-            ctx.stroke();
-
-            ctx.strokeStyle = 'rgba(255,255,255,0.16)';
-            ctx.lineWidth = 1.5;
-            ctx.beginPath();
-            ctx.moveTo(x + 4, y + rect.h * 0.3);
-            ctx.lineTo(x + rect.w - 4, y + rect.h * 0.3);
-            ctx.stroke();
-
-            if (b.hp <= 2) {
-              ctx.strokeStyle = b.hp === 1 ? '#fca5a5' : '#e2e8f0';
-              ctx.lineWidth = 2;
-              ctx.beginPath();
-              ctx.moveTo(x + rect.w * 0.25, y + rect.h * 0.1);
-              ctx.lineTo(x + rect.w * 0.45, y + rect.h * 0.5);
-              ctx.lineTo(x + rect.w * 0.72, y + rect.h * 0.85);
-              if (b.hp === 1) {
-                ctx.moveTo(x + rect.w * 0.78, y + rect.h * 0.15);
-                ctx.lineTo(x + rect.w * 0.45, y + rect.h * 0.5);
-                ctx.lineTo(x + rect.w * 0.2, y + rect.h * 0.82);
-              }
-              ctx.stroke();
-            }
-          } else {
-            ctx.fillStyle = b.color;
-            ctx.fill();
-            ctx.lineWidth = 1.5;
-            ctx.strokeStyle = b.type === 'black' ? 'rgba(148,163,184,0.6)' : 'rgba(255,255,255,0.35)';
-            ctx.stroke();
-            ctx.fillStyle = 'rgba(255,255,255,0.16)';
-            ctx.fillRect(x + 2, y + 2, rect.w - 4, Math.max(2, rect.h * 0.28));
-            if (b.type === 'bomb') {
-              ctx.fillStyle = '#ffffff';
-              ctx.font = `${Math.max(12, Math.min(rect.w, rect.h) * 0.72)}px sans-serif`;
-              ctx.textAlign = 'center';
-              ctx.textBaseline = 'middle';
-              ctx.fillText('🧨', 0, 1);
-            }
-          }
+          ctx.fillStyle = b.type === 'hard' ? '#475569' : b.color;
+          ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.stroke();
+          if (b.type === 'bomb') { ctx.fillStyle = '#fff'; ctx.font = `${Math.max(12, Math.min(rect.w, rect.h) * 0.72)}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('🧨', 0, 1); }
+          else if (b.type === 'hard') { ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(`HP${b.hp}`, 0, 0); }
           ctx.restore();
         }
-
-        // Draw explosion effects
         for (const ex of explosions) {
           const p = ex.elapsed / ex.duration;
-          const exX = ex.cx * w;
-          const exY = ex.cy * h;
-          const maxR = Math.min(w, h) * 0.22;
-          ctx.save();
-          ctx.beginPath();
-          ctx.arc(exX, exY, maxR * p, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(251, 146, 60, ${(1 - p) * 0.55})`;
-          ctx.fill();
-          ctx.lineWidth = 3;
-          ctx.strokeStyle = `rgba(254, 240, 138, ${1 - p})`;
-          ctx.stroke();
-          ctx.restore();
+          ctx.save(); ctx.beginPath(); ctx.arc(ex.cx * w, ex.cy * h, Math.min(w, h) * 0.22 * p, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(251, 146, 60, ${(1 - p) * 0.55})`; ctx.fill(); ctx.restore();
         }
-
         for (const it of items) {
-          const ix = it.x * w;
-          const iy = it.y * h;
-          const ir = Math.max(12, Math.min(w, h) * 0.032);
-          ctx.save();
-          if (it.type === 'starPower') {
-            ctx.shadowColor = '#facc15';
-            ctx.shadowBlur = 14;
-          }
-          ctx.beginPath();
-          ctx.arc(ix, iy, ir, 0, Math.PI * 2);
-          ctx.fillStyle = it.color;
-          ctx.fill();
-          ctx.lineWidth = 2;
-          ctx.strokeStyle = '#ffffff';
-          ctx.stroke();
-          ctx.shadowBlur = 0;
-          ctx.fillStyle = it.type === 'starPower' ? '#0f172a' : '#ffffff';
-          ctx.font = `bold ${it.type === 'starPower' ? Math.max(13, ir * 0.9) : Math.max(9, ir * 0.55)}px sans-serif`;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(it.label, ix, iy);
-          ctx.restore();
+          const ix = it.x * w, iy = it.y * h, ir = Math.max(12, Math.min(w, h) * 0.032);
+          ctx.save(); ctx.beginPath(); ctx.arc(ix, iy, ir, 0, Math.PI * 2); ctx.fillStyle = it.color; ctx.fill();
+          ctx.fillStyle = it.type === 'starPower' ? '#0f172a' : '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(it.label, ix, iy); ctx.restore();
         }
-
         if (ball.waitingLaunch && isPointerDown) {
-          const dx = pointerCurr.x - pointerStart.x;
-          const dy = pointerCurr.y - pointerStart.y;
-          const len = Math.hypot(dx, dy);
+          const dx = pointerCurr.x - pointerStart.x, dy = pointerCurr.y - pointerStart.y, len = Math.hypot(dx, dy);
           if (len > 10) {
-            let ux = dx / len;
-            let uy = dy / len;
-            if (uy > -0.25) uy = -0.25;
-            const norm = Math.hypot(ux, uy);
-            ux /= norm;
-            uy /= norm;
-            const bx = ball.x * w;
-            const by = ball.y * h;
-            ctx.save();
-            ctx.setLineDash([8, 8]);
-            ctx.strokeStyle = 'rgba(125, 211, 252, 0.85)';
-            ctx.lineWidth = 2.5;
-            ctx.beginPath();
-            ctx.moveTo(bx, by);
-            ctx.lineTo(bx + ux * Math.min(w, h) * 0.26, by + uy * Math.min(w, h) * 0.26);
-            ctx.stroke();
-            ctx.restore();
+            let ux = dx / len, uy = Math.min(-0.25, dy / len); const n = Math.hypot(ux, uy); ux /= n; uy /= n;
+            ctx.save(); ctx.setLineDash([8, 8]); ctx.strokeStyle = 'rgba(125,211,252,0.85)'; ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.moveTo(ball.x * w, ball.y * h); ctx.lineTo(ball.x * w + ux * Math.min(w, h) * 0.26, ball.y * h + uy * Math.min(w, h) * 0.26); ctx.stroke(); ctx.restore();
           }
         }
-
         const pr = getPaddleRectPx();
-        ctx.save();
-        drawRoundedRect(ctx, pr.x, pr.y, pr.w, pr.h, pr.h / 2);
-        const pGrad = ctx.createLinearGradient(pr.x, pr.y, pr.x, pr.y + pr.h);
-        pGrad.addColorStop(0, '#7dd3fc');
-        pGrad.addColorStop(1, '#0284c7');
-        ctx.fillStyle = pGrad;
-        ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = '#e0f2fe';
-        ctx.stroke();
-        ctx.restore();
+        ctx.save(); drawRoundedRect(ctx, pr.x, pr.y, pr.w, pr.h, pr.h / 2);
+        const pGrad = ctx.createLinearGradient(pr.x, pr.y, pr.x, pr.y + pr.h); pGrad.addColorStop(0, '#7dd3fc'); pGrad.addColorStop(1, '#0284c7');
+        ctx.fillStyle = pGrad; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#e0f2fe'; ctx.stroke(); ctx.restore();
 
-        const bx = ball.x * w;
-        const by = ball.y * h;
-        const r = getBallRadiusPx();
-        if (activeEffects.starPower > 0) {
-          ctx.save();
-          ctx.beginPath();
-          ctx.arc(bx, by, r * 1.9, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(250, 204, 21, 0.28)';
-          ctx.fill();
-          ctx.strokeStyle = 'rgba(254, 240, 138, 0.9)';
-          ctx.lineWidth = 2;
-          ctx.stroke();
-          ctx.restore();
-        }
+        const bx = ball.x * w, by = ball.y * h, r = getBallRadiusPx();
+        if (activeEffects.starPower > 0) { ctx.save(); ctx.beginPath(); ctx.arc(bx, by, r * 1.9, 0, Math.PI * 2); ctx.fillStyle = 'rgba(250,204,21,0.28)'; ctx.fill(); ctx.restore(); }
         drawBallGraphic(ctx, bx, by, r);
       }
 
       function drawBallGraphic(targetCtx, cx, cy, r) {
-        targetCtx.save();
-        targetCtx.beginPath();
-        targetCtx.arc(cx, cy, r, 0, Math.PI * 2);
-        targetCtx.closePath();
-        targetCtx.fillStyle = saveData.settings.ballColor || '#ffffff';
-        targetCtx.fill();
-
+        targetCtx.save(); targetCtx.beginPath(); targetCtx.arc(cx, cy, r, 0, Math.PI * 2); targetCtx.closePath();
+        targetCtx.fillStyle = saveData.settings.ballColor || '#ffffff'; targetCtx.fill();
         if (ballImageObj && saveData.settings.hasBallImage) {
-          targetCtx.save();
-          targetCtx.clip();
-          const scale = saveData.settings.imgScale || 1.0;
-          const offX = (saveData.settings.imgX || 0) * r * 0.01;
-          const offY = (saveData.settings.imgY || 0) * r * 0.01;
-          const drawSize = r * 2 * scale;
-          targetCtx.drawImage(ballImageObj, cx - drawSize / 2 + offX, cy - drawSize / 2 + offY, drawSize, drawSize);
+          targetCtx.save(); targetCtx.clip();
+          const scale = saveData.settings.imgScale || 1.0, drawSize = r * 2 * scale;
+          targetCtx.drawImage(ballImageObj, cx - drawSize / 2 + (saveData.settings.imgX || 0) * r * 0.01, cy - drawSize / 2 + (saveData.settings.imgY || 0) * r * 0.01, drawSize, drawSize);
           targetCtx.restore();
         }
-        targetCtx.lineWidth = 1.5;
-        targetCtx.strokeStyle = 'rgba(255,255,255,0.7)';
-        targetCtx.stroke();
-        targetCtx.restore();
+        targetCtx.lineWidth = 1.5; targetCtx.strokeStyle = 'rgba(255,255,255,0.7)'; targetCtx.stroke(); targetCtx.restore();
       }
 
       function updateHUD() {
@@ -2023,141 +1235,67 @@
         document.getElementById('hud-score').textContent = score.toLocaleString();
         document.getElementById('hud-blocks').textContent = blocks.filter(b => !b.destroyed).length;
         document.getElementById('hud-time').textContent = formatTime(elapsedSec);
-
-        const starEl = document.getElementById('hud-star-status');
-        if (itemsUsed === 0) {
-          starEl.textContent = '目標: ★★★ アイテム不使用クリア';
-          starEl.className = 'text-amber-300 font-bold';
-        } else if (misses === 0) {
-          starEl.textContent = '現在: ★★ ノーミスクリア圏内';
-          starEl.className = 'text-sky-200 font-bold';
-        } else {
-          starEl.textContent = '現在: ★ クリアで星1獲得';
-          starEl.className = 'text-slate-300 font-bold';
-        }
-
         const effEl = document.getElementById('hud-active-effects');
         const tags = [];
-        if (activeEffects.starPower > 0) tags.push(`<span class="px-1.5 py-0.5 rounded bg-yellow-400/35 text-yellow-100 font-bold">STAR POWER ${activeEffects.starPower.toFixed(1).padStart(4, '0')}s</span>`);
+        if (activeEffects.starPower > 0) tags.push(`<span class="px-1.5 py-0.5 rounded bg-yellow-400/35 text-yellow-100 font-bold">★${activeEffects.starPower.toFixed(1)}s</span>`);
         if (activeEffects.paddleExpand > 0) tags.push(`<span class="px-1.5 py-0.5 rounded bg-emerald-500/30 text-emerald-200">拡${Math.ceil(activeEffects.paddleExpand)}s</span>`);
         if (activeEffects.paddleShrink > 0) tags.push(`<span class="px-1.5 py-0.5 rounded bg-rose-500/30 text-rose-200">縮${Math.ceil(activeEffects.paddleShrink)}s</span>`);
-        if (activeEffects.speed4x > 0) tags.push(`<span class="px-1.5 py-0.5 rounded bg-red-500/40 text-red-100">4x ${Math.ceil(activeEffects.speed4x)}s</span>`);
-        else if (activeEffects.speed2x > 0) tags.push(`<span class="px-1.5 py-0.5 rounded bg-amber-500/35 text-amber-100">2x ${Math.ceil(activeEffects.speed2x)}s</span>`);
+        if (activeEffects.speed4x > 0) tags.push(`<span class="px-1.5 py-0.5 rounded bg-red-500/40 text-red-100">4x</span>`);
+        else if (activeEffects.speed2x > 0) tags.push(`<span class="px-1.5 py-0.5 rounded bg-amber-500/35 text-amber-100">2x</span>`);
         effEl.innerHTML = tags.join('');
       }
 
-      /* =====================================================================
-       * 9. MAIN LOOP
-       * ===================================================================== */
       function loop(now) {
         rafId = requestAnimationFrame(loop);
-        const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
-        lastFrameTime = now;
-
-        if (mode === 'playing') {
-          accumulator += dt;
-          while (accumulator >= FIXED_DT) {
-            stepPhysics(FIXED_DT);
-            accumulator -= FIXED_DT;
-          }
-          updateHUD();
-        }
+        const dt = Math.min(0.05, (now - lastFrameTime) / 1000); lastFrameTime = now;
+        if (mode === 'playing') { accumulator += dt; while (accumulator >= FIXED_DT) { stepPhysics(FIXED_DT); accumulator -= FIXED_DT; } updateHUD(); }
         renderGame();
       }
+      function startLoop() { if (!rafId) { lastFrameTime = performance.now(); rafId = requestAnimationFrame(loop); } }
 
-      function startLoop() {
-        if (!rafId) {
-          lastFrameTime = performance.now();
-          rafId = requestAnimationFrame(loop);
-        }
-      }
-
-      /* =====================================================================
-       * 10. INPUT HANDLING (Touch & Mouse Drag / Swipe Launch)
-       * ===================================================================== */
       function getCanvasPoint(e) {
         const rect = canvas.getBoundingClientRect();
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-        return {
-          x: (clientX - rect.left) * (canvas.width / rect.width),
-          y: (clientY - rect.top) * (canvas.height / rect.height)
-        };
+        const cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: (cx - rect.left) * (canvas.width / rect.width), y: (cy - rect.top) * (canvas.height / rect.height) };
       }
-
       function onPointerDown(e) {
-        audio.unlock();
-        if (mode !== 'playing') return;
-        const p = getCanvasPoint(e);
-        isPointerDown = true;
-        pointerStart = { ...p };
-        pointerCurr = { ...p };
-        paddleDragLastX = p.x;
+        audio.unlock(); if (mode !== 'playing') return;
+        const p = getCanvasPoint(e); isPointerDown = true; pointerStart = { ...p }; pointerCurr = { ...p }; paddleDragLastX = p.x;
       }
-
       function onPointerMove(e) {
         if (!isPointerDown || mode !== 'playing') return;
         if (e.cancelable) e.preventDefault();
-        const p = getCanvasPoint(e);
-        pointerCurr = { ...p };
-
+        const p = getCanvasPoint(e); pointerCurr = { ...p };
         if (!ball.waitingLaunch) {
           const dxNorm = ((p.x - paddleDragLastX) / Math.max(1, canvas.width)) * (saveData.settings.sensitivity || 1.0);
-          paddleDragLastX = p.x;
-          const halfW = getCurrentPaddleWidthRatio() / 2;
+          paddleDragLastX = p.x; const halfW = getCurrentPaddleWidthRatio() / 2;
           paddle.cx = Math.max(halfW, Math.min(1 - halfW, paddle.cx + dxNorm));
         }
       }
-
       function onPointerUp() {
-        if (!isPointerDown) return;
-        isPointerDown = false;
-        if (mode !== 'playing') return;
-
+        if (!isPointerDown) return; isPointerDown = false; if (mode !== 'playing') return;
         if (ball.waitingLaunch) {
-          const dx = pointerCurr.x - pointerStart.x;
-          const dy = pointerCurr.y - pointerStart.y;
-          const len = Math.hypot(dx, dy);
+          const dx = pointerCurr.x - pointerStart.x, dy = pointerCurr.y - pointerStart.y, len = Math.hypot(dx, dy);
           let ux = 0, uy = -1;
-          if (len > 10) {
-            ux = dx / len;
-            uy = dy / len;
-            if (uy > -0.28) uy = -0.28;
-            const norm = Math.hypot(ux, uy);
-            ux /= norm;
-            uy /= norm;
-          }
-          ball.vx = ux;
-          ball.vy = uy;
-          ball.waitingLaunch = false;
-          document.getElementById('canvas-hint').classList.add('hidden');
-          audio.play('paddle');
+          if (len > 10) { ux = dx / len; uy = Math.min(-0.28, dy / len); const n = Math.hypot(ux, uy); ux /= n; uy /= n; }
+          ball.vx = ux; ball.vy = uy; ball.waitingLaunch = false; document.getElementById('canvas-hint').classList.add('hidden'); audio.play('paddle');
         }
       }
-
-      canvas.addEventListener('mousedown', onPointerDown);
-      window.addEventListener('mousemove', onPointerMove);
-      window.addEventListener('mouseup', onPointerUp);
-      canvas.addEventListener('touchstart', onPointerDown, { passive: true });
-      canvas.addEventListener('touchmove', onPointerMove, { passive: false });
-      canvas.addEventListener('touchend', onPointerUp, { passive: true });
-
+      canvas.addEventListener('mousedown', onPointerDown); window.addEventListener('mousemove', onPointerMove); window.addEventListener('mouseup', onPointerUp);
+      canvas.addEventListener('touchstart', onPointerDown, { passive: true }); canvas.addEventListener('touchmove', onPointerMove, { passive: false }); canvas.addEventListener('touchend', onPointerUp, { passive: true });
       window.addEventListener('resize', resizeCanvas);
 
-      /* =====================================================================
-       * 11. UI NAVIGATION & MODALS
-       * ===================================================================== */
       function showScreen(name) {
         document.getElementById('screen-home').classList.toggle('hidden', name !== 'home');
         document.getElementById('screen-game').classList.toggle('hidden', name !== 'game');
+        document.getElementById('screen-editor').classList.toggle('hidden', name !== 'editor');
+        applyBackgroundForScreen(name);
       }
-
       function openModal(id) {
         document.getElementById('modal-backdrop').classList.remove('hidden');
         document.querySelectorAll('.modal-box').forEach(el => el.classList.add('hidden'));
         document.getElementById(id).classList.remove('hidden');
       }
-
       function closeAllModals() {
         document.getElementById('modal-backdrop').classList.add('hidden');
         document.querySelectorAll('.modal-box').forEach(el => el.classList.add('hidden'));
@@ -2166,63 +1304,28 @@
       function updateHomeSummary() {
         document.getElementById('home-player-name').textContent = saveData.playerName;
         let totalStars = 0, cleared = 0;
-        STAGES.forEach(s => {
-          const sp = saveData.stageProgress[s.id];
-          if (sp && sp.clears > 0) {
-            cleared++;
-            totalStars += sp.bestStars || 0;
-          }
-        });
+        STAGES.forEach(s => { const sp = saveData.stageProgress[s.id]; if (sp && sp.clears > 0) { cleared++; totalStars += sp.bestStars || 0; } });
         document.getElementById('home-total-stars').textContent = `★ ${totalStars}`;
         document.getElementById('home-cleared-count').textContent = `${cleared}/${STAGES.length}`;
-
         const banner = document.getElementById('home-resume-banner');
-        if (saveData.inProgress) {
-          banner.classList.remove('hidden');
-          document.getElementById('home-resume-stage').textContent = saveData.inProgress.stageId;
-        } else {
-          banner.classList.add('hidden');
-        }
+        if (saveData.inProgress) { banner.classList.remove('hidden'); document.getElementById('home-resume-stage').textContent = saveData.inProgress.stageId; }
+        else banner.classList.add('hidden');
       }
 
       function renderStageSelect() {
-        const list = document.getElementById('stage-list');
-        list.innerHTML = '';
+        const list = document.getElementById('stage-list'); list.innerHTML = '';
         STAGES.forEach(s => {
-          const unlocked = saveData.unlockedStages.includes(s.id);
-          const sp = saveData.stageProgress[s.id];
-          const cleared = sp && sp.clears > 0;
-          const starsText = cleared ? '★'.repeat(sp.bestStars) + '☆'.repeat(3 - sp.bestStars) : '☆☆☆';
-          const bestTimeText = sp && sp.bestTime !== null ? formatTime(sp.bestTime) : '--:--';
-
+          const unlocked = saveData.unlockedStages.includes(s.id), sp = saveData.stageProgress[s.id], cleared = sp && sp.clears > 0;
           const card = document.createElement('button');
-          card.className = `text-left rounded-xl p-3 border transition ${
-            unlocked
-              ? 'btn-game border-sky-400/40'
-              : 'bg-slate-900/50 border-slate-800 opacity-55 cursor-not-allowed'
-          }`;
-          card.innerHTML = `
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-sm font-black text-sky-200">${s.name}</span>
-              <span class="text-xs font-bold ${cleared ? 'text-emerald-300' : 'text-slate-400'}">${unlocked ? (cleared ? 'クリア済' : '未クリア') : '🔒 未解放'}</span>
-            </div>
-            <div class="text-[11px] text-slate-300 mb-2">${s.subtitle}</div>
-            <div class="flex items-center justify-between text-xs font-bold">
-              <span class="text-amber-300">${starsText}</span>
-              <span class="text-slate-200 tabular-nums">${bestTimeText}</span>
-            </div>
-          `;
-          if (unlocked) {
-            card.onclick = () => {
-              audio.play('ui');
-              if (saveData.inProgress && saveData.inProgress.stageId === s.id) {
-                document.getElementById('resume-choice-desc').textContent = `ステージ${s.number}の途中データが見つかりました。どのように開始しますか？`;
-                openModal('modal-resume-choice');
-              } else {
-                startNewStage(s.id);
-              }
-            };
-          }
+          card.className = `text-left rounded-xl p-3 border transition ${unlocked ? 'btn-game border-sky-400/40' : 'bg-slate-900/50 border-slate-800 opacity-55 cursor-not-allowed'}`;
+          card.innerHTML = `<div class="flex items-center justify-between mb-1"><span class="text-sm font-black text-sky-200">${s.name}</span><span class="text-xs font-bold ${cleared ? 'text-emerald-300' : 'text-slate-400'}">${unlocked ? (cleared ? 'クリア済' : '未クリア') : '🔒 未解放'}</span></div><div class="text-[11px] text-slate-300 mb-2">${s.subtitle}</div><div class="flex items-center justify-between text-xs font-bold"><span class="text-amber-300">${cleared ? '★'.repeat(sp.bestStars) + '☆'.repeat(3 - sp.bestStars) : '☆☆☆'}</span><span class="text-slate-200 tabular-nums">${sp && sp.bestTime !== null ? formatTime(sp.bestTime) : '--:--'}</span></div>`;
+          if (unlocked) card.onclick = () => {
+            audio.play('ui');
+            if (saveData.inProgress && saveData.inProgress.stageId === s.id) {
+              document.getElementById('resume-choice-desc').textContent = `ステージ${s.number}の途中データが見つかりました。どのように開始しますか？`;
+              openModal('modal-resume-choice');
+            } else startNewStage(s.id);
+          };
           list.appendChild(card);
         });
       }
@@ -2230,17 +1333,8 @@
       function renderProfile() {
         document.getElementById('input-player-name').value = saveData.playerName;
         document.getElementById('profile-player-id').textContent = saveData.playerId;
-
         let totalStars = 0, cleared = 0, maxStarsCount = 0;
-        STAGES.forEach(s => {
-          const sp = saveData.stageProgress[s.id];
-          if (sp && sp.clears > 0) {
-            cleared++;
-            totalStars += sp.bestStars || 0;
-            if (sp.bestStars === 3) maxStarsCount++;
-          }
-        });
-
+        STAGES.forEach(s => { const sp = saveData.stageProgress[s.id]; if (sp && sp.clears > 0) { cleared++; totalStars += sp.bestStars || 0; if (sp.bestStars === 3) maxStarsCount++; } });
         document.getElementById('stat-total-time').textContent = formatTime(saveData.stats.totalPlayTime);
         document.getElementById('stat-cleared-stages').textContent = cleared;
         document.getElementById('stat-total-stars').textContent = totalStars;
@@ -2250,45 +1344,21 @@
       }
 
       function renderRanking() {
-        const sel = document.getElementById('ranking-stage-select');
-        const list = document.getElementById('ranking-list');
-        if (sel.options.length === 0) {
-          STAGES.forEach(s => {
-            const opt = document.createElement('option');
-            opt.value = s.id;
-            opt.textContent = `${s.name}（ステージ${s.number}）`;
-            sel.appendChild(opt);
-          });
-        }
-        const sid = sel.value || '1-1';
-        const sp = saveData.stageProgress[sid];
-        const records = sp && Array.isArray(sp.records) ? [...sp.records].sort((a, b) => a.time - b.time) : [];
-
-        if (records.length === 0) {
-          list.innerHTML = `<div class="text-center text-xs text-slate-400 py-6">まだクリア記録がありません。ステージをクリアすると記録されます。</div>`;
-          return;
-        }
-        list.innerHTML = records.slice(0, 20).map((r, i) => `
-          <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-900/70 border border-slate-700/60 text-xs">
-            <div class="flex items-center gap-2.5">
-              <span class="w-7 font-black text-sky-300">${i + 1}位</span>
-              <span class="font-bold text-white">${r.name}</span>
-            </div>
-            <div class="flex items-center gap-3 tabular-nums">
-              <span class="text-amber-300">${'★'.repeat(r.stars)}</span>
-              <span class="font-black text-emerald-300">${formatTime(r.time)}</span>
-            </div>
-          </div>
-        `).join('');
+        const sel = document.getElementById('ranking-stage-select'), list = document.getElementById('ranking-list'), mySum = document.getElementById('ranking-my-summary');
+        if (sel.options.length === 0) STAGES.forEach(s => { const o = document.createElement('option'); o.value = s.id; o.textContent = `${s.name}（${s.number}）`; sel.appendChild(o); });
+        const sid = sel.value || '1-1', sp = saveData.stageProgress[sid];
+        const records = sp && Array.isArray(sp.records) ? [...sp.records].sort((a, b) => a.time - b.time || a.misses - b.misses) : [];
+        const bestTime = sp && sp.bestTime !== null ? formatTime(sp.bestTime) : '--:--';
+        const lastRec = sp && sp.records && sp.records.length ? sp.records[sp.records.length - 1] : null;
+        mySum.innerHTML = `<div>最速: <strong class="text-emerald-300">${bestTime}</strong></div><div>前回: <strong class="text-sky-200">${lastRec ? formatTime(lastRec.time) : '--:--'}</strong></div><div>回数: <strong>${sp ? sp.clears : 0}</strong></div><div>最高星: <strong class="text-amber-300">${sp ? '★'.repeat(sp.bestStars) : '-'}</strong></div>`;
+        if (records.length === 0) { list.innerHTML = `<div class="text-center text-xs text-slate-400 py-6">まだクリア記録がありません。</div>`; return; }
+        list.innerHTML = records.slice(0, 20).map((r, i) => `<div class="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-900/70 border border-slate-700/60 text-xs"><div class="flex items-center gap-2.5"><span class="w-7 font-black text-sky-300">${i + 1}位</span><span class="font-bold text-white">${r.name}</span></div><div class="flex items-center gap-3 tabular-nums"><span class="text-amber-300">${'★'.repeat(r.stars)}</span><span class="font-black text-emerald-300">${formatTime(r.time)}</span></div></div>`).join('');
       }
 
       function renderBallPreview() {
-        const pc = document.getElementById('ball-preview-canvas');
-        const pctx = pc.getContext('2d');
-        pctx.clearRect(0, 0, pc.width, pc.height);
-        drawBallGraphic(pctx, pc.width / 2, pc.height / 2, 30);
+        const pc = document.getElementById('ball-preview-canvas'), pctx = pc.getContext('2d');
+        pctx.clearRect(0, 0, pc.width, pc.height); drawBallGraphic(pctx, pc.width / 2, pc.height / 2, 30);
       }
-
       function syncSettingsUI() {
         document.getElementById('setting-sfx-enabled').checked = !!saveData.settings.sfxEnabled;
         document.getElementById('setting-sfx-volume').value = Math.round(saveData.settings.sfxVolume * 100);
@@ -2303,37 +1373,83 @@
         renderBallPreview();
       }
 
-      /* =====================================================================
-       * 12. EVENT LISTENERS BINDING
-       * ===================================================================== */
-      document.querySelectorAll('[data-close-modal]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          audio.play('ui');
-          closeAllModals();
-          if (!document.getElementById('screen-game').classList.contains('hidden')) {
-            mode = 'playing';
-            lastFrameTime = performance.now();
-          }
+      let editorState = { id: null, name: 'マイステージ', cols: 7, rows: 8, tool: 'normal', color: '#38bdf8', hp: 3, cells: {}, rates: { expand: 2, shrink: 1, speed2: 1, speed4: 1, star: 3 }, starDuration: 10, isPublic: false };
+      function buildEditorBlocksNormalized() {
+        const out = [], rows = editorState.rows, cols = editorState.cols, areaW = 0.88, areaH = 0.36, startX = 0.06, startY = 0.08, gapX = 0.012, gapY = 0.012;
+        const bw = (areaW - gapX * (cols - 1)) / cols, bh = (areaH - gapY * (rows - 1)) / rows;
+        let idx = 0;
+        Object.keys(editorState.cells).forEach(k => {
+          const [r, c] = k.split('_').map(Number); if (c >= cols) return;
+          const cell = editorState.cells[k];
+          out.push({ id: `ed_${idx++}`, row: r, col: c, shape: 'rect', cx: startX + c * (bw + gapX) + bw / 2, cy: startY + r * (bh + gapY) + bh / 2, w: bw, h: bh, angle: 0, hp: cell.type === 'hard' ? cell.hp : 1, maxHp: cell.type === 'hard' ? cell.hp : 1, color: cell.type === 'bomb' ? '#7f1d1d' : (cell.type === 'hard' ? '#64748b' : cell.color), type: cell.type, destroyed: false });
         });
-      });
+        return out;
+      }
+      function renderEditorGrid() {
+        const grid = document.getElementById('editor-grid');
+        grid.style.gridTemplateColumns = `repeat(${editorState.cols}, minmax(0, 1fr))`; grid.innerHTML = '';
+        for (let r = 0; r < editorState.rows; r++) for (let c = 0; c < editorState.cols; c++) {
+          const key = `${r}_${c}`, cell = editorState.cells[key], btn = document.createElement('button');
+          btn.className = 'rounded border text-[10px] font-bold h-8 sm:h-9 transition active:scale-95';
+          if (cell) { btn.style.backgroundColor = cell.type === 'bomb' ? '#7f1d1d' : (cell.type === 'hard' ? '#475569' : cell.color); btn.style.borderColor = '#e2e8f0'; btn.textContent = cell.type === 'bomb' ? '🧨' : (cell.type === 'hard' ? `HP${cell.hp}` : ''); }
+          else { btn.style.backgroundColor = 'rgba(15,23,42,0.55)'; btn.style.borderColor = 'rgba(148,163,184,0.28)'; }
+          btn.onclick = () => {
+            audio.play('ui');
+            if (editorState.tool === 'erase') delete editorState.cells[key];
+            else editorState.cells[key] = { type: editorState.tool, color: editorState.color, hp: editorState.tool === 'hard' ? editorState.hp : 1 };
+            renderEditorGrid();
+          };
+          grid.appendChild(btn);
+        }
+      }
+      function updateEditorRateSum() {
+        const e = Math.max(0, Number(document.getElementById('rate-expand').value) || 0);
+        const s = Math.max(0, Number(document.getElementById('rate-shrink').value) || 0);
+        const s2 = Math.max(0, Number(document.getElementById('rate-speed2').value) || 0);
+        const s4 = Math.max(0, Number(document.getElementById('rate-speed4').value) || 0);
+        const st = Math.max(0, Number(document.getElementById('rate-star').value) || 0);
+        const sum = e + s + s2 + s4 + st;
+        const el = document.getElementById('editor-rate-sum');
+        el.textContent = `合計 ${sum}%`; el.className = sum > 100 ? 'text-rose-400 font-black' : 'text-emerald-300';
+        editorState.rates = { expand: e, shrink: s, speed2: s2, speed4: s4, star: st };
+        return sum;
+      }
+      function renderCustomStageList() {
+        const list = document.getElementById('custom-stage-list'), arr = saveData.customStages || [];
+        if (arr.length === 0) { list.innerHTML = `<div class="text-center text-xs text-slate-400 py-6">まだ自作ステージがありません。</div>`; return; }
+        list.innerHTML = arr.map((st, idx) => `<div class="rounded-xl bg-slate-900/75 border border-slate-700/70 p-3 flex flex-col gap-2 text-xs"><div class="flex items-center justify-between"><span class="font-black text-purple-200">${st.name}</span><span class="text-[10px] text-slate-400">${st.blocks.length}個 / ${st.isPublic ? '公開' : '非公開'}</span></div><div class="grid grid-cols-4 gap-1.5"><button data-cs-play="${idx}" class="btn-primary rounded-lg py-1.5 font-bold">遊ぶ</button><button data-cs-edit="${idx}" class="btn-game rounded-lg py-1.5 font-bold">編集</button><button data-cs-dup="${idx}" class="btn-game rounded-lg py-1.5 font-bold">複製</button><button data-cs-del="${idx}" class="btn-danger rounded-lg py-1.5 font-bold">削除</button></div></div>`).join('');
+        list.querySelectorAll('[data-cs-play]').forEach(b => b.onclick = () => { const st = saveData.customStages[Number(b.dataset.csPlay)]; startNewStage(st.id, st, false); });
+        list.querySelectorAll('[data-cs-edit]').forEach(b => b.onclick = () => {
+          const st = saveData.customStages[Number(b.dataset.csEdit)];
+          editorState.id = st.id; editorState.name = st.name; editorState.cols = st.cols || 7; editorState.cells = {};
+          st.blocks.forEach(bl => { editorState.cells[`${bl.row}_${bl.col}`] = { type: bl.type, color: bl.color, hp: bl.hp || 1 }; });
+          document.getElementById('editor-stage-name').value = editorState.name; document.getElementById('editor-cols').value = String(editorState.cols);
+          closeAllModals(); showScreen('editor'); renderEditorGrid();
+        });
+        list.querySelectorAll('[data-cs-dup]').forEach(b => b.onclick = () => {
+          const st = saveData.customStages[Number(b.dataset.csDup)], copy = JSON.parse(JSON.stringify(st));
+          copy.id = 'custom_' + Date.now(); copy.name = st.name + ' (コピー)'; copy.createdAt = Date.now(); copy.updatedAt = Date.now();
+          saveData.customStages.push(copy); persistSave(); renderCustomStageList(); showToast('ステージを複製しました');
+        });
+        list.querySelectorAll('[data-cs-del]').forEach(b => b.onclick = () => {
+          const st = saveData.customStages[Number(b.dataset.csDel)];
+          if (!confirm(`「${st.name}」を削除しますか？`)) return;
+          saveData.customStages.splice(Number(b.dataset.csDel), 1); persistSave(); renderCustomStageList(); showToast('自作ステージを削除しました');
+        });
+      }
+
+      document.querySelectorAll('[data-close-modal]').forEach(btn => btn.addEventListener('click', () => {
+        audio.play('ui'); closeAllModals();
+        if (!document.getElementById('screen-game').classList.contains('hidden')) { mode = 'playing'; lastFrameTime = performance.now(); }
+      }));
 
       document.getElementById('btn-home-start').onclick = () => {
         audio.play('ui');
-        if (saveData.inProgress) {
-          document.getElementById('resume-choice-desc').textContent = `ステージ${saveData.inProgress.stageId}の途中データが見つかりました。どのように開始しますか？`;
-          openModal('modal-resume-choice');
-        } else {
-          startNewStage('1-1');
-        }
+        if (saveData.inProgress) { document.getElementById('resume-choice-desc').textContent = `ステージ${saveData.inProgress.stageId}の途中データが見つかりました。`; openModal('modal-resume-choice'); }
+        else startNewStage('1-1');
       };
       document.getElementById('btn-home-resume').onclick = () => { audio.play('ui'); resumeSavedStage(); };
-      document.getElementById('btn-home-discard-resume').onclick = () => {
-        audio.play('ui');
-        saveData.inProgress = null;
-        persistSave();
-        updateHomeSummary();
-        showToast('中断データを破棄しました');
-      };
+      document.getElementById('btn-home-discard-resume').onclick = () => { audio.play('ui'); saveData.inProgress = null; persistSave(); updateHomeSummary(); showToast('中断データを破棄しました'); };
       document.getElementById('btn-home-stages').onclick = () => { audio.play('ui'); renderStageSelect(); openModal('modal-stages'); };
       document.getElementById('btn-home-settings').onclick = () => { audio.play('ui'); syncSettingsUI(); openModal('modal-settings'); };
       document.getElementById('btn-home-profile').onclick = () => { audio.play('ui'); renderProfile(); openModal('modal-profile'); };
@@ -2343,228 +1459,152 @@
       document.getElementById('btn-home-help').onclick = () => { audio.play('ui'); openModal('modal-help'); };
 
       document.getElementById('btn-choice-resume').onclick = () => { audio.play('ui'); resumeSavedStage(); };
-      document.getElementById('btn-choice-restart').onclick = () => {
-        audio.play('ui');
-        const id = saveData.inProgress ? saveData.inProgress.stageId : '1-1';
-        saveData.inProgress = null;
-        persistSave();
-        startNewStage(id);
-      };
+      document.getElementById('btn-choice-restart').onclick = () => { audio.play('ui'); const id = saveData.inProgress ? saveData.inProgress.stageId : '1-1'; saveData.inProgress = null; persistSave(); startNewStage(id); };
       document.getElementById('btn-choice-stages').onclick = () => { audio.play('ui'); renderStageSelect(); openModal('modal-stages'); };
 
-      document.getElementById('btn-game-pause').onclick = () => {
-        audio.play('ui');
-        mode = 'paused';
-        openModal('modal-pause');
-      };
-      document.getElementById('btn-game-settings').onclick = () => {
-        audio.play('ui');
-        mode = 'paused';
-        syncSettingsUI();
-        openModal('modal-settings');
-      };
-      document.getElementById('btn-game-home').onclick = () => {
-        audio.play('ui');
-        mode = 'paused';
-        openModal('modal-home-confirm');
-      };
+      document.getElementById('btn-game-pause').onclick = () => { audio.play('ui'); mode = 'paused'; openModal('modal-pause'); };
+      document.getElementById('btn-game-settings').onclick = () => { audio.play('ui'); mode = 'paused'; syncSettingsUI(); openModal('modal-settings'); };
+      document.getElementById('btn-game-home').onclick = () => { audio.play('ui'); if (isTestPlay) { isTestPlay = false; mode = 'home'; showScreen('editor'); return; } mode = 'paused'; openModal('modal-home-confirm'); };
 
-      document.getElementById('btn-confirm-go-home').onclick = () => {
-        audio.play('ui');
-        saveInProgressState();
-        closeAllModals();
-        mode = 'home';
-        showScreen('home');
-        updateHomeSummary();
-        showToast('進行状況を保存してホームに戻りました');
-      };
-      document.getElementById('btn-confirm-stay').onclick = () => {
-        audio.play('ui');
-        closeAllModals();
-        mode = 'playing';
-        lastFrameTime = performance.now();
-      };
-
-      document.getElementById('btn-pause-resume').onclick = () => {
-        audio.play('ui');
-        closeAllModals();
-        mode = 'playing';
-        lastFrameTime = performance.now();
-      };
+      document.getElementById('btn-confirm-go-home').onclick = () => { audio.play('ui'); saveInProgressState(); closeAllModals(); mode = 'home'; showScreen('home'); updateHomeSummary(); showToast('進行状況を保存してホームに戻りました'); };
+      document.getElementById('btn-confirm-stay').onclick = () => { audio.play('ui'); closeAllModals(); mode = 'playing'; lastFrameTime = performance.now(); };
+      document.getElementById('btn-pause-resume').onclick = () => { audio.play('ui'); closeAllModals(); mode = 'playing'; lastFrameTime = performance.now(); };
       document.getElementById('btn-pause-restart').onclick = () => { audio.play('ui'); startNewStage(currentStage.id); };
       document.getElementById('btn-pause-settings').onclick = () => { audio.play('ui'); syncSettingsUI(); openModal('modal-settings'); };
       document.getElementById('btn-pause-home').onclick = () => { audio.play('ui'); openModal('modal-home-confirm'); };
-
       document.getElementById('btn-clear-retry').onclick = () => { audio.play('ui'); startNewStage(currentStage.id); };
       document.getElementById('btn-clear-stages').onclick = () => { audio.play('ui'); renderStageSelect(); openModal('modal-stages'); };
-      document.getElementById('btn-clear-home').onclick = () => {
+      document.getElementById('btn-clear-home').onclick = () => { audio.play('ui'); closeAllModals(); mode = 'home'; showScreen('home'); updateHomeSummary(); };
+
+      document.getElementById('btn-home-editor').onclick = () => {
+        audio.play('ui'); syncEditorUnlocksFromProgress();
+        if (!saveData.editorUnlocks.editor) { showToast('解放条件：ステージ1-7までクリアしてください'); return; }
+        document.getElementById('editor-stage-name').value = editorState.name; showScreen('editor'); renderEditorGrid(); updateEditorRateSum();
+      };
+      document.getElementById('btn-home-custom-stages').onclick = () => { audio.play('ui'); renderCustomStageList(); openModal('modal-custom-stages'); };
+      document.getElementById('btn-home-bg-settings').onclick = () => {
         audio.play('ui');
-        closeAllModals();
-        mode = 'home';
-        showScreen('home');
-        updateHomeSummary();
+        document.getElementById('bg-home-fit').value = saveData.settings.bgHomeFit || 'cover';
+        document.getElementById('bg-home-dim').value = saveData.settings.bgHomeDim ?? 60;
+        document.getElementById('bg-game-fit').value = saveData.settings.bgGameFit || 'cover';
+        document.getElementById('bg-game-dim').value = saveData.settings.bgGameDim ?? 68;
+        openModal('modal-bg-settings');
       };
-
-      document.getElementById('setting-sfx-enabled').onchange = (e) => {
-        saveData.settings.sfxEnabled = e.target.checked;
-        persistSave();
-      };
-      document.getElementById('setting-sfx-volume').oninput = (e) => {
-        const val = Number(e.target.value);
-        saveData.settings.sfxVolume = val / 100;
-        document.getElementById('setting-sfx-volume-label').textContent = `${val}%`;
-        persistSave();
-      };
-      document.getElementById('setting-sensitivity').oninput = (e) => {
-        const val = Number(e.target.value) / 100;
-        saveData.settings.sensitivity = val;
-        document.getElementById('setting-sensitivity-label').textContent = `${val.toFixed(1)}x`;
-        persistSave();
-      };
-
-      const ballPalette = ['#ffffff', '#38bdf8', '#facc15', '#4ade80', '#f472b6', '#a855f7', '#fb923c', '#f87171'];
-      const paletteEl = document.getElementById('ball-color-palette');
-      ballPalette.forEach(hex => {
-        const dot = document.createElement('button');
-        dot.className = 'w-6 h-6 rounded-full border border-white/60 shadow';
-        dot.style.backgroundColor = hex;
-        dot.onclick = () => {
-          audio.play('ui');
-          saveData.settings.ballColor = hex;
-          document.getElementById('setting-ball-hex').value = hex;
-          persistSave();
-          renderBallPreview();
+      document.getElementById('btn-editor-back-home').onclick = () => { audio.play('ui'); showScreen('home'); };
+      document.getElementById('btn-editor-open-list').onclick = () => { audio.play('ui'); renderCustomStageList(); openModal('modal-custom-stages'); };
+      document.getElementById('editor-cols').onchange = (e) => { editorState.cols = Number(e.target.value); renderEditorGrid(); };
+      document.getElementById('editor-color-picker').oninput = (e) => { editorState.color = e.target.value; };
+      document.getElementById('editor-hp-select').onchange = (e) => { editorState.hp = Number(e.target.value); };
+      ['rate-expand', 'rate-shrink', 'rate-speed2', 'rate-speed4', 'rate-star'].forEach(id => { document.getElementById(id).oninput = updateEditorRateSum; });
+      document.querySelectorAll('.editor-tool-btn').forEach(btn => {
+        btn.onclick = () => {
+          const tool = btn.dataset.editorTool;
+          if (tool === 'hard' && !saveData.editorUnlocks.hardBlock) { showToast('1-3クリアで解放されます'); return; }
+          if (tool === 'bomb' && !saveData.editorUnlocks.bombBlock) { showToast('1-5クリアで解放されます'); return; }
+          editorState.tool = tool;
+          document.querySelectorAll('.editor-tool-btn').forEach(x => x.classList.remove('btn-primary')); btn.classList.add('btn-primary');
         };
+      });
+      document.getElementById('btn-editor-new').onclick = () => { editorState.id = null; editorState.name = '新規ステージ'; editorState.cells = {}; document.getElementById('editor-stage-name').value = editorState.name; renderEditorGrid(); };
+      document.getElementById('btn-editor-reset').onclick = () => { editorState.cells = {}; renderEditorGrid(); showToast('配置をリセットしました'); };
+      document.getElementById('btn-editor-test').onclick = () => {
+        const blks = buildEditorBlocksNormalized();
+        if (!blks.length) { showToast('ブロックを1つ以上配置してください'); return; }
+        if (updateEditorRateSum() > 100) { showToast('アイテム確率の合計を100%以下にしてください'); return; }
+        const rates = editorState.rates;
+        startNewStage('test_stage', { id: 'test_stage', number: 'TEST', name: document.getElementById('editor-stage-name').value || 'テスト', blocks: blks, baseBallSpeed: 0.56, paddleWidthRatio: 0.20, itemDropRate: (rates.expand + rates.shrink + rates.speed2 + rates.speed4) / 100, starItemDropRate: rates.star / 100, starDuration: Number(document.getElementById('editor-star-duration').value) || 10 }, true);
+      };
+      document.getElementById('btn-editor-save').onclick = () => {
+        const blks = buildEditorBlocksNormalized();
+        if (!blks.length) { showToast('ブロックを1つ以上配置してください'); return; }
+        if (updateEditorRateSum() > 100) { showToast('アイテム確率の合計を100%以下にしてください'); return; }
+        const now = Date.now(), rates = editorState.rates;
+        const stObj = {
+          id: editorState.id || ('custom_' + now), number: '自作', name: (document.getElementById('editor-stage-name').value || 'マイステージ').trim(),
+          cols: editorState.cols, blocks: blks, rates: { ...rates }, starDuration: Number(document.getElementById('editor-star-duration').value) || 10,
+          isPublic: document.getElementById('editor-public').checked, baseBallSpeed: 0.56, paddleWidthRatio: 0.20,
+          itemDropRate: (rates.expand + rates.shrink + rates.speed2 + rates.speed4) / 100, starItemDropRate: rates.star / 100,
+          createdAt: now, updatedAt: now
+        };
+        const idx = saveData.customStages.findIndex(s => s.id === stObj.id);
+        if (idx >= 0) saveData.customStages[idx] = stObj; else saveData.customStages.push(stObj);
+        editorState.id = stObj.id; persistSave(); showToast('自作ステージを保存しました');
+      };
+
+      function handleBgUpload(file, targetKey, onDone) {
+        if (!file) return;
+        if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) { showToast('PNG / JPEG / WebP のみ対応'); return; }
+        if (file.size > 4 * 1024 * 1024) { showToast('4MB以下の画像を推奨します'); return; }
+        const reader = new FileReader();
+        reader.onload = async () => { await saveAssetToDB(targetKey, reader.result); onDone(reader.result); persistSave(); showToast('背景画像を保存しました'); };
+        reader.readAsDataURL(file);
+      }
+      document.getElementById('input-bg-home').onchange = (e) => handleBgUpload(e.target.files[0], BG_HOME_KEY, (url) => { bgHomeUrl = url; saveData.settings.hasHomeBg = true; applyBackgroundForScreen('home'); });
+      document.getElementById('input-bg-game').onchange = (e) => handleBgUpload(e.target.files[0], BG_GAME_KEY, (url) => { bgGameUrl = url; saveData.settings.hasGameBg = true; });
+      document.getElementById('btn-bg-home-reset').onclick = async () => { await clearAssetFromDB(BG_HOME_KEY); bgHomeUrl = null; saveData.settings.hasHomeBg = false; persistSave(); applyBackgroundForScreen('home'); showToast('ホーム背景を初期に戻しました'); };
+      document.getElementById('btn-bg-game-reset').onclick = async () => { await clearAssetFromDB(BG_GAME_KEY); bgGameUrl = null; saveData.settings.hasGameBg = false; persistSave(); showToast('ゲーム背景を初期に戻しました'); };
+      document.getElementById('bg-home-fit').onchange = (e) => { saveData.settings.bgHomeFit = e.target.value; persistSave(); applyBackgroundForScreen('home'); };
+      document.getElementById('bg-home-dim').oninput = (e) => { saveData.settings.bgHomeDim = Number(e.target.value); persistSave(); applyBackgroundForScreen('home'); };
+      document.getElementById('bg-game-fit').onchange = (e) => { saveData.settings.bgGameFit = e.target.value; persistSave(); };
+      document.getElementById('bg-game-dim').oninput = (e) => { saveData.settings.bgGameDim = Number(e.target.value); persistSave(); };
+
+      document.getElementById('setting-sfx-enabled').onchange = (e) => { saveData.settings.sfxEnabled = e.target.checked; persistSave(); };
+      document.getElementById('setting-sfx-volume').oninput = (e) => { const v = Number(e.target.value); saveData.settings.sfxVolume = v / 100; document.getElementById('setting-sfx-volume-label').textContent = `${v}%`; persistSave(); };
+      document.getElementById('setting-sensitivity').oninput = (e) => { const v = Number(e.target.value) / 100; saveData.settings.sensitivity = v; document.getElementById('setting-sensitivity-label').textContent = `${v.toFixed(1)}x`; persistSave(); };
+
+      const paletteEl = document.getElementById('ball-color-palette');
+      ['#ffffff', '#38bdf8', '#facc15', '#4ade80', '#f472b6', '#a855f7', '#fb923c', '#f87171'].forEach(hex => {
+        const dot = document.createElement('button'); dot.className = 'w-6 h-6 rounded-full border border-white/60 shadow'; dot.style.backgroundColor = hex;
+        dot.onclick = () => { audio.play('ui'); saveData.settings.ballColor = hex; document.getElementById('setting-ball-hex').value = hex; persistSave(); renderBallPreview(); };
         paletteEl.appendChild(dot);
       });
-
-      document.getElementById('setting-ball-hex').onchange = (e) => {
-        const val = e.target.value.trim();
-        if (/^#[0-9a-fA-F]{6}$/.test(val)) {
-          saveData.settings.ballColor = val;
-          persistSave();
-          renderBallPreview();
-        } else {
-          showToast('有効なカラーコードを入力してください（例: #38bdf8）');
-        }
-      };
-
+      document.getElementById('setting-ball-hex').onchange = (e) => { const v = e.target.value.trim(); if (/^#[0-9a-fA-F]{6}$/.test(v)) { saveData.settings.ballColor = v; persistSave(); renderBallPreview(); } else showToast('有効なカラーコードを入力してください'); };
       document.getElementById('setting-ball-image').onchange = (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
-          showToast('PNG / JPEG / WebP 形式のみ対応しています');
-          return;
-        }
-        if (file.size > 2 * 1024 * 1024) {
-          showToast('画像サイズは2MB以下にしてください');
-          return;
-        }
+        const file = e.target.files[0]; if (!file) return;
         const reader = new FileReader();
         reader.onload = async () => {
-          const dataUrl = reader.result;
           const img = new Image();
-          img.onload = async () => {
-            ballImageObj = img;
-            saveData.settings.hasBallImage = true;
-            await saveBallImageToDB(dataUrl);
-            persistSave();
-            syncSettingsUI();
-            showToast('球の画像を設定しました');
-          };
-          img.src = dataUrl;
+          img.onload = async () => { ballImageObj = img; saveData.settings.hasBallImage = true; await saveAssetToDB(BALL_IMG_KEY, reader.result); persistSave(); syncSettingsUI(); showToast('球の画像を設定しました'); };
+          img.src = reader.result;
         };
         reader.readAsDataURL(file);
       };
-
-      document.getElementById('btn-ball-image-clear').onclick = async () => {
-        audio.play('ui');
-        ballImageObj = null;
-        saveData.settings.hasBallImage = false;
-        await clearBallImageFromDB();
-        persistSave();
-        syncSettingsUI();
-        showToast('通常の円形球に戻しました');
-      };
-
-      document.getElementById('setting-img-scale').oninput = (e) => {
-        saveData.settings.imgScale = Number(e.target.value) / 100;
-        persistSave();
-        renderBallPreview();
-      };
-      document.getElementById('setting-img-x').oninput = (e) => {
-        saveData.settings.imgX = Number(e.target.value);
-        persistSave();
-        renderBallPreview();
-      };
-      document.getElementById('setting-img-y').oninput = (e) => {
-        saveData.settings.imgY = Number(e.target.value);
-        persistSave();
-        renderBallPreview();
-      };
+      document.getElementById('btn-ball-image-clear').onclick = async () => { audio.play('ui'); ballImageObj = null; saveData.settings.hasBallImage = false; await clearAssetFromDB(BALL_IMG_KEY); persistSave(); syncSettingsUI(); showToast('通常の円形球に戻しました'); };
+      document.getElementById('setting-img-scale').oninput = (e) => { saveData.settings.imgScale = Number(e.target.value) / 100; persistSave(); renderBallPreview(); };
+      document.getElementById('setting-img-x').oninput = (e) => { saveData.settings.imgX = Number(e.target.value); persistSave(); renderBallPreview(); };
+      document.getElementById('setting-img-y').oninput = (e) => { saveData.settings.imgY = Number(e.target.value); persistSave(); renderBallPreview(); };
 
       document.getElementById('btn-save-player-name').onclick = () => {
-        audio.play('ui');
-        const raw = document.getElementById('input-player-name').value;
-        const cleaned = raw.replace(/[\x00-\x1F\x7F]/g, '').trim();
-        if (!cleaned || cleaned.length > 16) {
-          showToast('1〜16文字の有効な名前を入力してください');
-          return;
-        }
-        saveData.playerName = cleaned;
-        persistSave();
-        updateHomeSummary();
-        showToast('プレイヤー名を変更しました');
+        audio.play('ui'); const cleaned = document.getElementById('input-player-name').value.replace(/[\x00-\x1F\x7F]/g, '').trim();
+        if (!cleaned || cleaned.length > 16) { showToast('1〜16文字で入力してください'); return; }
+        saveData.playerName = cleaned; persistSave(); updateHomeSummary(); showToast('プレイヤー名を変更しました');
       };
-
-      document.getElementById('btn-save-manual').onclick = () => {
-        audio.play('ui');
-        persistSave();
-        showToast('セーブデータを保存しました');
-      };
+      document.getElementById('btn-save-manual').onclick = () => { audio.play('ui'); persistSave(); showToast('セーブデータを保存しました'); };
       document.getElementById('btn-save-export').onclick = () => {
-        audio.play('ui');
-        const blob = new Blob([JSON.stringify(saveData, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `breakout-save-${new Date().toISOString().slice(0, 10)}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast('バックアップを書き出しました');
+        audio.play('ui'); const blob = new Blob([JSON.stringify(saveData, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = `breakout-save-${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(url); showToast('バックアップを書き出しました');
       };
       document.getElementById('input-save-import').onchange = (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
+        const file = e.target.files[0]; if (!file) return;
         const reader = new FileReader();
         reader.onload = () => {
           try {
             const parsed = JSON.parse(reader.result);
-            if (!parsed || typeof parsed !== 'object') throw new Error('Invalid JSON');
-            saveData = { ...createDefaultSave(), ...parsed };
-            saveData.settings.orientation = 'portrait';
-            persistSave();
-            updateHomeSummary();
-            applyOrientation();
-            showToast('バックアップを復元しました');
-          } catch (err) {
-            showToast('バックアップの読み込みに失敗しました');
-          }
+            if (!parsed || typeof parsed !== 'object') throw new Error('Invalid');
+            saveData = { ...createDefaultSave(), ...parsed }; saveData.settings.orientation = 'portrait';
+            persistSave(); updateHomeSummary(); applyOrientation(); showToast('バックアップを復元しました');
+          } catch (err) { showToast('読み込みに失敗しました'); }
         };
         reader.readAsText(file);
       };
 
-      /* =====================================================================
-       * 13. INITIALIZATION
-       * ===================================================================== */
       window.addEventListener('load', async () => {
+        if (saveData.settings.hasHomeBg) bgHomeUrl = await loadAssetFromDB(BG_HOME_KEY);
+        if (saveData.settings.hasGameBg) bgGameUrl = await loadAssetFromDB(BG_GAME_KEY);
+        applyBackgroundForScreen('home');
         if (saveData.settings.hasBallImage) {
-          const dataUrl = await loadBallImageFromDB();
-          if (dataUrl) {
-            const img = new Image();
-            img.onload = () => { ballImageObj = img; renderBallPreview(); };
-            img.src = dataUrl;
-          }
+          const dataUrl = await loadAssetFromDB(BALL_IMG_KEY);
+          if (dataUrl) { const img = new Image(); img.onload = () => { ballImageObj = img; renderBallPreview(); }; img.src = dataUrl; }
         }
         applyOrientation();
         updateHomeSummary();
