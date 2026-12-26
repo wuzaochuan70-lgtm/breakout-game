@@ -98,6 +98,11 @@
       border: 1px solid rgba(167, 243, 208, 0.5);
     }
 
+    .iron-cell {
+      background: linear-gradient(135deg, #94a3b8 0%, #475569 45%, #1e293b 100%) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -1px 0 rgba(0, 0, 0, 0.6);
+    }
+
     .game-shell-portrait {
       width: 100%;
       max-width: 480px;
@@ -249,7 +254,7 @@
 
       <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
         <button data-editor-tool="normal" class="editor-tool-btn btn-primary rounded-lg px-2.5 py-1.5 font-bold">通常</button>
-        <button data-editor-tool="hard" class="editor-tool-btn btn-game rounded-lg px-2.5 py-1.5 font-bold">硬い</button>
+        <button data-editor-tool="hard" class="editor-tool-btn btn-game rounded-lg px-2.5 py-1.5 font-bold">鉄(硬い)</button>
         <button data-editor-tool="bomb" class="editor-tool-btn btn-game rounded-lg px-2.5 py-1.5 font-bold">爆弾</button>
         <button data-editor-tool="erase" class="editor-tool-btn btn-game rounded-lg px-2.5 py-1.5 font-bold text-rose-200">削除</button>
         <input id="editor-color-picker" type="color" value="#38bdf8" class="w-8 h-7 rounded bg-transparent border border-slate-600 cursor-pointer">
@@ -640,6 +645,25 @@
         COLORS.cyan, COLORS.blue, COLORS.purple, COLORS.pink
       ];
 
+      function makeCrackSeed(idStr) {
+        let h = 2166136261;
+        for (let i = 0; i < idStr.length; i++) {
+          h ^= idStr.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0) / 4294967295;
+      }
+
+      function normalizeBlockMeta(b) {
+        return {
+          ...b,
+          maxHp: Math.max(1, b.maxHp || b.hp || 1),
+          hp: Math.max(1, b.hp || 1),
+          hitFlash: b.hitFlash || 0,
+          crackSeed: b.crackSeed !== undefined ? b.crackSeed : makeCrackSeed(String(b.id || 'blk'))
+        };
+      }
+
       function buildStageBlocks(stage) {
         const blocks = [];
         const idPrefix = stage.id;
@@ -648,7 +672,8 @@
           const bw = (areaW - gapX * (cols - 1)) / cols, bh = (areaH - gapY * (rows - 1)) / rows;
           let idx = 0;
           for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-            blocks.push({ id: `${idPrefix}_${idx++}`, shape: 'rect', cx: startX + c * (bw + gapX) + bw / 2, cy: startY + r * (bh + gapY) + bh / 2, w: bw, h: bh, angle: 0, hp: 1, maxHp: 1, color: ROW_PALETTE[r % ROW_PALETTE.length], type: 'normal', destroyed: false });
+            const id = `${idPrefix}_${idx++}`;
+            blocks.push(normalizeBlockMeta({ id, shape: 'rect', cx: startX + c * (bw + gapX) + bw / 2, cy: startY + r * (bh + gapY) + bh / 2, w: bw, h: bh, angle: 0, hp: 1, maxHp: 1, color: ROW_PALETTE[r % ROW_PALETTE.length], type: 'normal', destroyed: false }));
           }
         } else if (stage.id === '1-2') {
           const rows = 8, maxCols = 8, areaW = 0.90, areaH = 0.36, startY = 0.08, gapX = 0.012, gapY = 0.012;
@@ -657,7 +682,8 @@
           for (let r = 0; r < rows; r++) {
             const count = r + 1, rowW = count * bw + (count - 1) * gapX, rowStartX = (1 - rowW) / 2;
             for (let c = 0; c < count; c++) {
-              blocks.push({ id: `${idPrefix}_${idx++}`, shape: 'rect', cx: rowStartX + c * (bw + gapX) + bw / 2, cy: startY + r * (bh + gapY) + bh / 2, w: bw, h: bh, angle: 0, hp: 1, maxHp: 1, color: ROW_PALETTE[(r + c) % ROW_PALETTE.length], type: 'normal', destroyed: false });
+              const id = `${idPrefix}_${idx++}`;
+              blocks.push(normalizeBlockMeta({ id, shape: 'rect', cx: rowStartX + c * (bw + gapX) + bw / 2, cy: startY + r * (bh + gapY) + bh / 2, w: bw, h: bh, angle: 0, hp: 1, maxHp: 1, color: ROW_PALETTE[(r + c) % ROW_PALETTE.length], type: 'normal', destroyed: false }));
             }
           }
         } else if (stage.id === '1-3') {
@@ -667,7 +693,8 @@
             const count = rowCounts[r], startX = 0.5 - ((count - 1) * spacingX) / 2;
             for (let c = 0; c < count; c++) {
               const isHard = (r === 3 || r === 4) && (c === 1 || c === 2);
-              blocks.push({ id: `${idPrefix}_${idx++}`, shape: 'diamond', cx: startX + c * spacingX, cy: startY + r * spacingY, w: sideNorm, h: sideNorm, angle: Math.PI / 4, hp: isHard ? 3 : 1, maxHp: isHard ? 3 : 1, color: isHard ? COLORS.metal : ROW_PALETTE[(r + c) % ROW_PALETTE.length], type: isHard ? 'hard' : 'normal', destroyed: false });
+              const id = `${idPrefix}_${idx++}`;
+              blocks.push(normalizeBlockMeta({ id, shape: 'diamond', cx: startX + c * spacingX, cy: startY + r * spacingY, w: sideNorm, h: sideNorm, angle: Math.PI / 4, hp: isHard ? 3 : 1, maxHp: isHard ? 3 : 1, color: isHard ? COLORS.metal : ROW_PALETTE[(r + c) % ROW_PALETTE.length], type: isHard ? 'hard' : 'normal', destroyed: false }));
             }
           }
         } else {
@@ -701,7 +728,8 @@
           for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
             const code = pattern[r][c];
             if (code === '.') continue;
-            blocks.push({ id: `${idPrefix}_${idx++}`, row: r, col: c, shape: 'rect', cx: startX + c * (bw + gapX) + bw / 2, cy: startY + r * (bh + gapY) + bh / 2, w: bw, h: bh, angle: 0, hp: 1, maxHp: 1, color: colorMap[code] || '#38bdf8', type: code === 'X' ? 'bomb' : 'normal', destroyed: false });
+            const id = `${idPrefix}_${idx++}`;
+            blocks.push(normalizeBlockMeta({ id, row: r, col: c, shape: 'rect', cx: startX + c * (bw + gapX) + bw / 2, cy: startY + r * (bh + gapY) + bh / 2, w: bw, h: bh, angle: 0, hp: 1, maxHp: 1, color: colorMap[code] || '#38bdf8', type: code === 'X' ? 'bomb' : 'normal', destroyed: false }));
           }
         }
         return blocks;
@@ -710,7 +738,7 @@
       const STAGES = [
         { id: '1-1', number: '1-1', name: 'STAGE 1-1', subtitle: '基本配置（48個）', itemDropRate: 0.05, starItemDropRate: 0.03, baseBallSpeed: 0.52, paddleWidthRatio: 0.21 },
         { id: '1-2', number: '1-2', name: 'STAGE 1-2', subtitle: '台形配置（36個）', itemDropRate: 0.05, starItemDropRate: 0.03, baseBallSpeed: 0.54, paddleWidthRatio: 0.20 },
-        { id: '1-3', number: '1-3', name: 'STAGE 1-3', subtitle: 'ひし形・金属（20個）', itemDropRate: 0.05, starItemDropRate: 0.03, baseBallSpeed: 0.56, paddleWidthRatio: 0.20 },
+        { id: '1-3', number: '1-3', name: 'STAGE 1-3', subtitle: 'ひし形・鉄（20個）', itemDropRate: 0.05, starItemDropRate: 0.03, baseBallSpeed: 0.56, paddleWidthRatio: 0.20 },
         { id: '1-4', number: '1-4', name: 'STAGE 1-4', subtitle: '特殊模様（40個）', itemDropRate: 0.05, starItemDropRate: 0.03, baseBallSpeed: 0.58, paddleWidthRatio: 0.19 },
         { id: '1-5', number: '1-5', name: 'STAR EXPLOSION', subtitle: '星形・爆弾（24個）', itemDropRate: 0.05, starItemDropRate: 0.03, baseBallSpeed: 0.58, paddleWidthRatio: 0.19 },
         { id: '1-6', number: '1-6', name: 'SHEEP LAND', subtitle: '羊の顔（45個）', itemDropRate: 0.05, starItemDropRate: 0.03, baseBallSpeed: 0.60, paddleWidthRatio: 0.19 },
@@ -968,7 +996,9 @@
         isTestPlay = !!testMode;
         const found = customStageObj || STAGES.find(s => s.id === stageId) || STAGES[0];
         currentStage = found;
-        blocks = customStageObj ? customStageObj.blocks.map(b => ({ ...b, destroyed: false })) : buildStageBlocks(found);
+        blocks = customStageObj
+          ? customStageObj.blocks.map(b => normalizeBlockMeta({ ...b, destroyed: false, hitFlash: 0 }))
+          : buildStageBlocks(found);
         items = []; explosions = []; starHitCooldown = {};
         activeEffects = { paddleExpand: 0, paddleShrink: 0, speed2x: 0, speed4x: 0, starPower: 0 };
         paddle.cx = 0.5; paddle.y = 0.90; paddle.baseW = found.paddleWidthRatio || 0.20;
@@ -996,7 +1026,8 @@
         if (!ip) return startNewStage('1-1');
         isTestPlay = false;
         currentStage = STAGES.find(s => s.id === ip.stageId) || STAGES[0];
-        blocks = ip.blocks; items = ip.items || []; explosions = []; starHitCooldown = {};
+        blocks = (ip.blocks || []).map(b => normalizeBlockMeta(b));
+        items = ip.items || []; explosions = []; starHitCooldown = {};
         activeEffects = { paddleExpand: 0, paddleShrink: 0, speed2x: 0, speed4x: 0, starPower: 0, ...(ip.activeEffects || {}) };
         paddle = ip.paddle; ball = ip.ball;
         score = ip.score || 0; misses = ip.misses || 0; itemsUsed = ip.itemsUsed || 0; elapsedSec = ip.elapsedSec || 0; destroyedThisStage = ip.destroyedThisStage || 0;
@@ -1072,9 +1103,32 @@
         }
       }
 
+      function damageBlock(b, isStar) {
+        if (b.type === 'bomb') {
+          triggerBombExplosion(b);
+          return;
+        }
+        b.hp--;
+        b.hitFlash = 1.0;
+        if (b.hp <= 0) {
+          b.destroyed = true;
+          destroyedThisStage++;
+          saveData.stats.totalBlocksDestroyed++;
+          score += b.type === 'hard' ? 300 : 100;
+          audio.play(isStar ? 'starHit' : (b.type === 'hard' ? 'hardBreak' : 'blockBreak'));
+          spawnItem(b.cx, b.cy);
+        } else {
+          score += 50;
+          audio.play('hardHit');
+        }
+      }
+
       function stepPhysics(dt) {
         if (mode !== 'playing') return;
         elapsedSec += dt; saveData.stats.totalPlayTime += dt;
+        for (const b of blocks) {
+          if (b.hitFlash > 0) b.hitFlash = Math.max(0, b.hitFlash - dt * 6);
+        }
         for (let i = explosions.length - 1; i >= 0; i--) { explosions[i].elapsed += dt; if (explosions[i].elapsed >= explosions[i].duration) explosions.splice(i, 1); }
         Object.keys(starHitCooldown).forEach(k => { starHitCooldown[k] -= dt; if (starHitCooldown[k] <= 0) delete starHitCooldown[k]; });
         Object.keys(activeEffects).forEach(k => { if (activeEffects[k] > 0) { activeEffects[k] -= dt; if (activeEffects[k] <= 0) { activeEffects[k] = 0; audio.play('itemEnd'); } } });
@@ -1113,15 +1167,13 @@
             if (isStar) {
               if (starHitCooldown[b.id]) continue;
               starHitCooldown[b.id] = 0.25;
-              if (b.type === 'bomb') triggerBombExplosion(b);
-              else { b.hp--; if (b.hp <= 0) { b.destroyed = true; destroyedThisStage++; saveData.stats.totalBlocksDestroyed++; score += b.type === 'hard' ? 300 : 100; audio.play('starHit'); spawnItem(b.cx, b.cy); } else { score += 50; audio.play('hardHit'); } }
+              damageBlock(b, true);
               continue;
             }
             bx += col.nx * (col.pen + 0.5); by += col.ny * (col.pen + 0.5);
             const dot = ball.vx * col.nx + ball.vy * col.ny;
             if (dot < 0) { ball.vx -= 2 * dot * col.nx; ball.vy -= 2 * dot * col.ny; const mag = Math.hypot(ball.vx, ball.vy) || 1; ball.vx /= mag; ball.vy /= mag; }
-            if (b.type === 'bomb') triggerBombExplosion(b);
-            else { b.hp--; if (b.hp <= 0) { b.destroyed = true; destroyedThisStage++; saveData.stats.totalBlocksDestroyed++; score += b.type === 'hard' ? 300 : 100; audio.play(b.type === 'hard' ? 'hardBreak' : 'blockBreak'); spawnItem(b.cx, b.cy); } else { score += 50; audio.play('hardHit'); } }
+            damageBlock(b, false);
             break;
           }
           ball.x = bx / w; ball.y = by / h;
@@ -1175,6 +1227,98 @@
         c.arcTo(x, y + h, x, y, rr); c.arcTo(x, y, x + w, y, rr); c.closePath();
       }
 
+      function drawIronSurface(c, rect, b) {
+        const x = -rect.w / 2, y = -rect.h / 2;
+        const grad = c.createLinearGradient(x, y, x + rect.w, y + rect.h);
+        grad.addColorStop(0.00, '#cbd5e1');
+        grad.addColorStop(0.22, '#64748b');
+        grad.addColorStop(0.52, '#334155');
+        grad.addColorStop(0.80, '#475569');
+        grad.addColorStop(1.00, '#0f172a');
+
+        drawRoundedRect(c, x, y, rect.w, rect.h, b.shape === 'diamond' ? 4 : 5);
+        c.fillStyle = grad;
+        c.fill();
+
+        // 鉄板の斜め光沢バンド
+        c.save();
+        c.clip();
+        const sheen = c.createLinearGradient(x, y, x, y + rect.h * 0.65);
+        sheen.addColorStop(0, 'rgba(255,255,255,0.38)');
+        sheen.addColorStop(1, 'rgba(255,255,255,0)');
+        c.fillStyle = sheen;
+        c.fillRect(x, y, rect.w, rect.h * 0.55);
+
+        // 四隅のリベット
+        const pad = Math.max(4, Math.min(rect.w, rect.h) * 0.16);
+        const rv = Math.max(1.4, Math.min(rect.w, rect.h) * 0.06);
+        const rivets = [
+          [x + pad, y + pad],
+          [x + rect.w - pad, y + pad],
+          [x + pad, y + rect.h - pad],
+          [x + rect.w - pad, y + rect.h - pad]
+        ];
+        for (const [rx, ry] of rivets) {
+          c.beginPath();
+          c.arc(rx, ry, rv, 0, Math.PI * 2);
+          c.fillStyle = 'rgba(15, 23, 42, 0.78)';
+          c.fill();
+          c.strokeStyle = 'rgba(241, 245, 249, 0.65)';
+          c.lineWidth = 0.9;
+          c.stroke();
+        }
+        c.restore();
+
+        c.lineWidth = 1.8;
+        c.strokeStyle = 'rgba(226, 232, 240, 0.68)';
+        c.stroke();
+      }
+
+      function drawCrackLines(c, rect, b) {
+        const maxHp = Math.max(1, b.maxHp || 1);
+        const lostHp = Math.max(0, maxHp - (b.hp || 0));
+        if (lostHp <= 0) return;
+
+        const severity = Math.min(1, lostHp / maxHp);
+        const stages = Math.min(4, Math.max(1, Math.ceil(severity * 3.2)));
+        const hw = rect.w * 0.48, hh = rect.h * 0.48;
+        const s = b.crackSeed ?? 0.5;
+
+        const ox = (s - 0.5) * hw * 0.55;
+        const oy = (((s * 97) % 1) - 0.5) * hh * 0.55;
+
+        c.save();
+        c.lineCap = 'round';
+        c.lineJoin = 'round';
+
+        const paths = [
+          [[ox, oy], [ox + hw * 0.35, oy - hh * 0.25], [hw * 0.88, -hh * 0.62]],
+          [[ox, oy], [ox - hw * 0.40, oy + hh * 0.22], [-hw * 0.90, hh * 0.58]],
+          [[ox + hw * 0.25, oy - hh * 0.18], [ox + hw * 0.12, -hh * 0.88]],
+          [[ox - hw * 0.28, oy + hh * 0.15], [ox - hw * 0.16, hh * 0.90]]
+        ];
+
+        for (let i = 0; i < stages; i++) {
+          const pts = paths[i];
+          // 影（暗い亀裂の芯）
+          c.beginPath();
+          c.moveTo(pts[0][0], pts[0][1]);
+          for (let j = 1; j < pts.length; j++) c.lineTo(pts[j][0], pts[j][1]);
+          c.strokeStyle = 'rgba(2, 6, 23, 0.88)';
+          c.lineWidth = 2.2;
+          c.stroke();
+
+          // 破断面の明るい縁
+          c.beginPath();
+          c.moveTo(pts[0][0] + 0.9, pts[0][1] + 0.9);
+          for (let j = 1; j < pts.length; j++) c.lineTo(pts[j][0] + 0.9, pts[j][1] + 0.9);
+          c.strokeStyle = 'rgba(248, 250, 252, 0.62)';
+          c.lineWidth = 1.0;
+          c.stroke();
+        }
+        c.restore();
+      }
+
       function renderGame() {
         const w = canvas.width, h = canvas.height;
         ctx.clearRect(0, 0, w, h);
@@ -1183,11 +1327,35 @@
           const rect = getBlockPixelRect(b);
           ctx.save(); ctx.translate(rect.cx, rect.cy); if (rect.angle) ctx.rotate(rect.angle);
           const x = -rect.w / 2, y = -rect.h / 2;
-          drawRoundedRect(ctx, x, y, rect.w, rect.h, b.shape === 'diamond' ? 4 : 5);
-          ctx.fillStyle = b.type === 'hard' ? '#475569' : b.color;
-          ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.stroke();
-          if (b.type === 'bomb') { ctx.fillStyle = '#fff'; ctx.font = `${Math.max(12, Math.min(rect.w, rect.h) * 0.72)}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('🧨', 0, 1); }
-          else if (b.type === 'hard') { ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(`HP${b.hp}`, 0, 0); }
+
+          if (b.type === 'hard') {
+            drawIronSurface(ctx, rect, b);
+          } else {
+            drawRoundedRect(ctx, x, y, rect.w, rect.h, b.shape === 'diamond' ? 4 : 5);
+            ctx.fillStyle = b.color;
+            ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.stroke();
+          }
+
+          // ダメージ時のヒビ描画
+          if (b.type !== 'bomb' && (b.maxHp || 1) > 1) {
+            drawCrackLines(ctx, rect, b);
+          }
+
+          // 被弾フラッシュ
+          if (b.hitFlash > 0) {
+            drawRoundedRect(ctx, x, y, rect.w, rect.h, b.shape === 'diamond' ? 4 : 5);
+            ctx.fillStyle = `rgba(255, 255, 255, ${b.hitFlash * 0.45})`;
+            ctx.fill();
+          }
+
+          if (b.type === 'bomb') {
+            ctx.fillStyle = '#fff'; ctx.font = `${Math.max(12, Math.min(rect.w, rect.h) * 0.72)}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('🧨', 0, 1);
+          } else if (b.type === 'hard') {
+            ctx.fillStyle = '#f8fafc'; ctx.font = '900 11px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.shadowColor = 'rgba(2,6,23,0.9)'; ctx.shadowBlur = 3;
+            ctx.fillText(`HP${b.hp}`, 0, 0);
+            ctx.shadowBlur = 0;
+          }
           ctx.restore();
         }
         for (const ex of explosions) {
@@ -1381,7 +1549,8 @@
         Object.keys(editorState.cells).forEach(k => {
           const [r, c] = k.split('_').map(Number); if (c >= cols) return;
           const cell = editorState.cells[k];
-          out.push({ id: `ed_${idx++}`, row: r, col: c, shape: 'rect', cx: startX + c * (bw + gapX) + bw / 2, cy: startY + r * (bh + gapY) + bh / 2, w: bw, h: bh, angle: 0, hp: cell.type === 'hard' ? cell.hp : 1, maxHp: cell.type === 'hard' ? cell.hp : 1, color: cell.type === 'bomb' ? '#7f1d1d' : (cell.type === 'hard' ? '#64748b' : cell.color), type: cell.type, destroyed: false });
+          const id = `ed_${idx++}`;
+          out.push(normalizeBlockMeta({ id, row: r, col: c, shape: 'rect', cx: startX + c * (bw + gapX) + bw / 2, cy: startY + r * (bh + gapY) + bh / 2, w: bw, h: bh, angle: 0, hp: cell.type === 'hard' ? cell.hp : 1, maxHp: cell.type === 'hard' ? cell.hp : 1, color: cell.type === 'bomb' ? '#7f1d1d' : (cell.type === 'hard' ? COLORS.metal : cell.color), type: cell.type, destroyed: false }));
         });
         return out;
       }
@@ -1391,8 +1560,12 @@
         for (let r = 0; r < editorState.rows; r++) for (let c = 0; c < editorState.cols; c++) {
           const key = `${r}_${c}`, cell = editorState.cells[key], btn = document.createElement('button');
           btn.className = 'rounded border text-[10px] font-bold h-8 sm:h-9 transition active:scale-95';
-          if (cell) { btn.style.backgroundColor = cell.type === 'bomb' ? '#7f1d1d' : (cell.type === 'hard' ? '#475569' : cell.color); btn.style.borderColor = '#e2e8f0'; btn.textContent = cell.type === 'bomb' ? '🧨' : (cell.type === 'hard' ? `HP${cell.hp}` : ''); }
-          else { btn.style.backgroundColor = 'rgba(15,23,42,0.55)'; btn.style.borderColor = 'rgba(148,163,184,0.28)'; }
+          if (cell) {
+            btn.style.borderColor = '#e2e8f0';
+            if (cell.type === 'bomb') { btn.style.backgroundColor = '#7f1d1d'; btn.textContent = '🧨'; }
+            else if (cell.type === 'hard') { btn.classList.add('iron-cell'); btn.textContent = `HP${cell.hp}`; }
+            else { btn.style.backgroundColor = cell.color; }
+          } else { btn.style.backgroundColor = 'rgba(15,23,42,0.55)'; btn.style.borderColor = 'rgba(148,163,184,0.28)'; }
           btn.onclick = () => {
             audio.play('ui');
             if (editorState.tool === 'erase') delete editorState.cells[key];
