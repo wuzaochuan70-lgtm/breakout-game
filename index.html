@@ -200,7 +200,7 @@
         </div>
         <div class="flex items-center gap-3 text-amber-300 font-bold shrink-0">
           <span id="home-total-stars">★ 0</span>
-          <span id="home-cleared-count" class="text-sky-200">0/4</span>
+          <span id="home-cleared-count" class="text-sky-200">0/7</span>
         </div>
       </div>
 
@@ -529,7 +529,8 @@
             ・拡大：パドル幅1.5倍（15秒）<br>
             ・縮小：パドル幅0.7倍（15秒）<br>
             ・2倍速：球の速度2倍（10秒）<br>
-            ・4倍速：球の速度4倍（5秒）
+            ・4倍速：球の速度4倍（5秒）<br>
+            ・<span class="text-amber-300 font-bold">STAR POWER (3%)</span>：球がブロックを貫通（10秒）
           </div>
           <div class="rounded-xl bg-slate-900/65 p-3 border border-slate-700/60">
             <div class="font-bold text-amber-200 mb-1">4. 星評価ルール</div>
@@ -704,6 +705,155 @@
               });
             }
           }
+        } else if (stage.id === '1-5') {
+          // Stage 1-5: STAR EXPLOSION (5-pointed star in 8 rows x 7 cols, center bomb 🧨)
+          const pattern = [
+            ['.', '.', '.', 'G', '.', '.', '.'], // Row 0: top tip
+            ['.', '.', 'Y', 'Y', 'Y', '.', '.'], // Row 1
+            ['R', 'O', 'Y', 'Y', 'Y', 'O', 'R'], // Row 2: left/right arms
+            ['.', 'O', 'Y', 'X', 'Y', 'O', '.'], // Row 3: center bomb (X)
+            ['.', '.', 'O', 'G', 'O', '.', '.'], // Row 4
+            ['.', 'O', 'Y', 'G', 'Y', 'O', '.'], // Row 5
+            ['.', 'R', 'O', '.', 'O', 'R', '.'], // Row 6: lower legs
+            ['R', '.', '.', '.', '.', '.', 'R']  // Row 7: bottom tips
+          ];
+          const colorMap = {
+            G: '#facc15', // gold
+            Y: '#fde047', // yellow
+            O: '#f97316', // orange
+            R: '#f87171', // bright red
+            X: '#7f1d1d'  // dark red bomb
+          };
+          const rows = 8, cols = 7;
+          const areaW = 0.88, areaH = 0.36;
+          const startX = (1 - areaW) / 2;
+          const startY = 0.08;
+          const gapX = 0.012, gapY = 0.012;
+          const bw = (areaW - gapX * (cols - 1)) / cols;
+          const bh = (areaH - gapY * (rows - 1)) / rows;
+          let idx = 0;
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const code = pattern[r][c];
+              if (code === '.') continue;
+              const isBomb = code === 'X';
+              blocks.push({
+                id: `${idPrefix}_${idx++}`,
+                row: r,
+                col: c,
+                shape: 'rect',
+                cx: startX + c * (bw + gapX) + bw / 2,
+                cy: startY + r * (bh + gapY) + bh / 2,
+                w: bw,
+                h: bh,
+                angle: 0,
+                hp: 1,
+                maxHp: 1,
+                color: colorMap[code],
+                type: isBomb ? 'bomb' : 'star',
+                destroyed: false
+              });
+            }
+          }
+        } else if (stage.id === '1-6') {
+          // Stage 1-6: SHEEP LAND (Sheep face in 8 rows x 7 cols)
+          const pattern = [
+            ['.', 'W', 'W', 'W', 'W', 'W', '.'], // Row 0: fluffy wool top
+            ['W', 'W', 'W', 'W', 'W', 'W', 'W'], // Row 1: head wool
+            ['E', 'W', 'C', 'C', 'C', 'W', 'E'], // Row 2: ears + face
+            ['E', 'C', 'K', 'C', 'K', 'C', 'E'], // Row 3: ears + eyes
+            ['.', 'C', 'C', 'C', 'C', 'C', '.'], // Row 4: cheeks
+            ['.', 'C', 'C', 'P', 'C', 'C', '.'], // Row 5: pink nose
+            ['.', 'S', 'C', 'C', 'C', 'S', '.'], // Row 6: chin / subtle gray
+            ['.', '.', 'W', 'W', 'W', '.', '.']  // Row 7: lower wool
+          ];
+          const colorMap = {
+            W: '#f8fafc', // wool white
+            C: '#fef3c7', // cream face
+            E: '#d6b48a', // beige ears
+            K: '#111827', // black eyes
+            P: '#f472b6', // pink nose
+            S: '#cbd5e1'  // light gray support
+          };
+          const rows = 8, cols = 7;
+          const areaW = 0.88, areaH = 0.36;
+          const startX = (1 - areaW) / 2;
+          const startY = 0.08;
+          const gapX = 0.012, gapY = 0.012;
+          const bw = (areaW - gapX * (cols - 1)) / cols;
+          const bh = (areaH - gapY * (rows - 1)) / rows;
+          let idx = 0;
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const code = pattern[r][c];
+              if (code === '.') continue;
+              blocks.push({
+                id: `${idPrefix}_${idx++}`,
+                row: r,
+                col: c,
+                shape: 'rect',
+                cx: startX + c * (bw + gapX) + bw / 2,
+                cy: startY + r * (bh + gapY) + bh / 2,
+                w: bw,
+                h: bh,
+                angle: 0,
+                hp: 1,
+                maxHp: 1,
+                color: colorMap[code],
+                type: 'sheep',
+                destroyed: false
+              });
+            }
+          }
+        } else if (stage.id === '1-7') {
+          // Stage 1-7: STAR POWER (Cylinder shape in 8 rows x 7 cols)
+          const pattern = [
+            ['.', '.', 'P', 'B', 'P', '.', '.'], // Row 0: narrow top
+            ['.', 'P', 'B', 'L', 'B', 'P', '.'], // Row 1
+            ['P', 'B', 'L', 'W', 'L', 'B', 'P'], // Row 2: wide center
+            ['S', 'B', 'L', 'W', 'L', 'B', 'S'], // Row 3
+            ['S', 'B', 'L', 'W', 'L', 'B', 'S'], // Row 4
+            ['P', 'B', 'L', 'W', 'L', 'B', 'P'], // Row 5
+            ['.', 'P', 'B', 'L', 'B', 'P', '.'], // Row 6
+            ['.', '.', 'P', 'B', 'P', '.', '.']  // Row 7: narrow bottom
+          ];
+          const colorMap = {
+            B: '#2563eb', // blue
+            L: '#38bdf8', // light blue / cyan
+            P: '#7c3aed', // purple
+            S: '#cbd5e1', // silver
+            W: '#f8fafc'  // white
+          };
+          const rows = 8, cols = 7;
+          const areaW = 0.88, areaH = 0.36;
+          const startX = (1 - areaW) / 2;
+          const startY = 0.08;
+          const gapX = 0.012, gapY = 0.012;
+          const bw = (areaW - gapX * (cols - 1)) / cols;
+          const bh = (areaH - gapY * (rows - 1)) / rows;
+          let idx = 0;
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const code = pattern[r][c];
+              if (code === '.') continue;
+              blocks.push({
+                id: `${idPrefix}_${idx++}`,
+                row: r,
+                col: c,
+                shape: 'rect',
+                cx: startX + c * (bw + gapX) + bw / 2,
+                cy: startY + r * (bh + gapY) + bh / 2,
+                w: bw,
+                h: bh,
+                angle: 0,
+                hp: 1,
+                maxHp: 1,
+                color: colorMap[code],
+                type: 'cylinder',
+                destroyed: false
+              });
+            }
+          }
         }
         return blocks;
       }
@@ -715,6 +865,7 @@
           name: 'STAGE 1-1',
           subtitle: '基本配置（48個）',
           itemDropRate: 0.05,
+          starItemDropRate: 0.03,
           baseBallSpeed: 0.52,
           paddleWidthRatio: 0.21,
           difficulty: 'EASY'
@@ -725,6 +876,7 @@
           name: 'STAGE 1-2',
           subtitle: '台形配置（36個）',
           itemDropRate: 0.05,
+          starItemDropRate: 0.03,
           baseBallSpeed: 0.54,
           paddleWidthRatio: 0.20,
           difficulty: 'NORMAL'
@@ -735,6 +887,7 @@
           name: 'STAGE 1-3',
           subtitle: 'ひし形・金属（20個）',
           itemDropRate: 0.05,
+          starItemDropRate: 0.03,
           baseBallSpeed: 0.56,
           paddleWidthRatio: 0.20,
           difficulty: 'HARD'
@@ -745,9 +898,43 @@
           name: 'STAGE 1-4',
           subtitle: '特殊模様（40個）',
           itemDropRate: 0.05,
+          starItemDropRate: 0.03,
           baseBallSpeed: 0.58,
           paddleWidthRatio: 0.19,
           difficulty: 'EXPERT'
+        },
+        {
+          id: '1-5',
+          number: '1-5',
+          name: 'STAR EXPLOSION',
+          subtitle: '星形・爆弾（24個）',
+          itemDropRate: 0.05,
+          starItemDropRate: 0.03,
+          baseBallSpeed: 0.58,
+          paddleWidthRatio: 0.19,
+          difficulty: 'EXPERT'
+        },
+        {
+          id: '1-6',
+          number: '1-6',
+          name: 'SHEEP LAND',
+          subtitle: '羊の顔（45個）',
+          itemDropRate: 0.05,
+          starItemDropRate: 0.03,
+          baseBallSpeed: 0.60,
+          paddleWidthRatio: 0.19,
+          difficulty: 'EXPERT'
+        },
+        {
+          id: '1-7',
+          number: '1-7',
+          name: 'STAR POWER',
+          subtitle: '円柱型・無敵貫通（44個）',
+          itemDropRate: 0.05,
+          starItemDropRate: 0.03,
+          baseBallSpeed: 0.60,
+          paddleWidthRatio: 0.18,
+          difficulty: 'MASTER'
         }
       ];
 
@@ -984,6 +1171,21 @@
               if (!this.canPlay('miss', 120)) return;
               this.tone(280, 0.25, 'sawtooth', 0.2, 120);
               break;
+            case 'bomb':
+              if (!this.canPlay('bomb', 100)) return;
+              this.tone(130, 0.32, 'sawtooth', 0.32, 42);
+              this.tone(220, 0.22, 'square', 0.20, 65);
+              break;
+            case 'starPickup':
+              if (!this.canPlay('starPickup', 80)) return;
+              this.tone(880, 0.10, 'sine', 0.24, 1320);
+              setTimeout(() => this.tone(1320, 0.12, 'triangle', 0.22, 1760), 65);
+              setTimeout(() => this.tone(1760, 0.18, 'sine', 0.20, 2200), 130);
+              break;
+            case 'starHit':
+              if (!this.canPlay('starHit', 55)) return;
+              this.tone(1560, 0.06, 'sine', 0.16, 2080);
+              break;
             case 'clear':
               if (!this.canPlay('clear', 200)) return;
               [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
@@ -1009,14 +1211,23 @@
       let currentStage = STAGES[0];
       let blocks = [];
       let items = [];
+      let explosions = [];
       let activeEffects = {
         paddleExpand: 0,
         paddleShrink: 0,
         speed2x: 0,
-        speed4x: 0
+        speed4x: 0,
+        starPower: 0
+      };
+      const STAR_POWER_DURATION = 10; // seconds
+      let starHitCooldown = {}; // prevents hitting same block multiple times during pass-through
+
+      let paddle = {
+        cx: 0.5,
+        y: 0.90,
+        baseW: 0.21
       };
 
-      let paddle = { cx: 0.5, y: 0.90, baseW: 0.20, h: 0.024 };
       let ball = {
         x: 0.5,
         y: 0.86,
@@ -1129,7 +1340,9 @@
         currentStage = found;
         blocks = buildStageBlocks(found);
         items = [];
-        activeEffects = { paddleExpand: 0, paddleShrink: 0, speed2x: 0, speed4x: 0 };
+        explosions = [];
+        starHitCooldown = {};
+        activeEffects = { paddleExpand: 0, paddleShrink: 0, speed2x: 0, speed4x: 0, starPower: 0 };
         paddle.cx = 0.5;
         paddle.y = 0.90;
         paddle.baseW = found.paddleWidthRatio;
@@ -1175,7 +1388,16 @@
         currentStage = STAGES.find(s => s.id === ip.stageId) || STAGES[0];
         blocks = ip.blocks;
         items = ip.items || [];
-        activeEffects = ip.activeEffects || { paddleExpand: 0, paddleShrink: 0, speed2x: 0, speed4x: 0 };
+        explosions = [];
+        starHitCooldown = {};
+        activeEffects = {
+          paddleExpand: 0,
+          paddleShrink: 0,
+          speed2x: 0,
+          speed4x: 0,
+          starPower: 0,
+          ...(ip.activeEffects || {})
+        };
         paddle = ip.paddle;
         ball = ip.ball;
         score = ip.score || 0;
@@ -1270,25 +1492,47 @@
       }
 
       function spawnItem(nx, ny) {
-        if (Math.random() > (currentStage.itemDropRate || 0.05)) return;
-        const types = [
-          { type: 'paddleExpand', label: '拡大', color: '#10b981' },
-          { type: 'paddleShrink', label: '縮小', color: '#f43f5e' },
-          { type: 'speed2x', label: '2倍速', color: '#f59e0b' },
-          { type: 'speed4x', label: '4倍速', color: '#ef4444' }
-        ];
-        const chosen = types[Math.floor(Math.random() * types.length)];
-        items.push({
-          ...chosen,
-          x: nx,
-          y: ny,
-          vy: 0.22
-        });
-        audio.play('itemSpawn');
+        const r = Math.random();
+        const starRate = currentStage.starItemDropRate !== undefined ? currentStage.starItemDropRate : 0.03;
+        const normalRate = currentStage.itemDropRate !== undefined ? currentStage.itemDropRate : 0.05;
+        if (r < starRate) {
+          items.push({
+            type: 'starPower',
+            label: '★',
+            color: '#facc15',
+            x: nx,
+            y: ny,
+            vy: 0.22
+          });
+          audio.play('itemSpawn');
+          return;
+        }
+        if (r < starRate + normalRate) {
+          const types = [
+            { type: 'paddleExpand', label: '拡大', color: '#10b981' },
+            { type: 'paddleShrink', label: '縮小', color: '#f43f5e' },
+            { type: 'speed2x', label: '2倍速', color: '#f59e0b' },
+            { type: 'speed4x', label: '4倍速', color: '#ef4444' }
+          ];
+          const chosen = types[Math.floor(Math.random() * types.length)];
+          items.push({
+            ...chosen,
+            x: nx,
+            y: ny,
+            vy: 0.22
+          });
+          audio.play('itemSpawn');
+        }
       }
 
       function applyItemEffect(type) {
         itemsUsed++;
+        if (type === 'starPower') {
+          activeEffects.starPower = STAR_POWER_DURATION;
+          audio.play('starPickup');
+          showToast(`STAR POWER (${STAR_POWER_DURATION}秒)`);
+          return;
+        }
         audio.play('itemPickup');
         if (type === 'paddleExpand') {
           activeEffects.paddleExpand = 15;
@@ -1307,11 +1551,56 @@
         }
       }
 
+      function triggerBombExplosion(bombBlock) {
+        if (bombBlock.destroyed) return;
+        bombBlock.destroyed = true;
+        destroyedThisStage++;
+        saveData.stats.totalBlocksDestroyed++;
+        score += 200;
+        audio.play('bomb');
+        explosions.push({
+          cx: bombBlock.cx,
+          cy: bombBlock.cy,
+          elapsed: 0,
+          duration: 0.45
+        });
+
+        // Destroy 8 surrounding adjacent blocks (no item spawn / no chain bombs)
+        if (bombBlock.row !== undefined && bombBlock.col !== undefined) {
+          for (const other of blocks) {
+            if (other.destroyed || other.id === bombBlock.id) continue;
+            if (other.row === undefined || other.col === undefined) continue;
+            const dr = Math.abs(other.row - bombBlock.row);
+            const dc = Math.abs(other.col - bombBlock.col);
+            if (dr <= 1 && dc <= 1) {
+              other.destroyed = true;
+              destroyedThisStage++;
+              saveData.stats.totalBlocksDestroyed++;
+              score += 100;
+            }
+          }
+        }
+      }
+
       function stepPhysics(dt) {
         if (mode !== 'playing') return;
 
         elapsedSec += dt;
         saveData.stats.totalPlayTime += dt;
+
+        // Update explosion visuals
+        for (let i = explosions.length - 1; i >= 0; i--) {
+          explosions[i].elapsed += dt;
+          if (explosions[i].elapsed >= explosions[i].duration) {
+            explosions.splice(i, 1);
+          }
+        }
+
+        // Update star-hit per-block cooldowns
+        Object.keys(starHitCooldown).forEach(k => {
+          starHitCooldown[k] -= dt;
+          if (starHitCooldown[k] <= 0) delete starHitCooldown[k];
+        });
 
         Object.keys(activeEffects).forEach(k => {
           if (activeEffects[k] > 0) {
@@ -1396,6 +1685,31 @@
             const rect = getBlockPixelRect(b);
             const col = collideCircleOBB(bx, by, r, rect);
             if (col) {
+              const isStar = activeEffects.starPower > 0;
+              if (isStar) {
+                // Pass-through mode: no bounce, cooldown prevents multi-hit inside same block
+                if (starHitCooldown[b.id]) continue;
+                starHitCooldown[b.id] = 0.25;
+                if (b.type === 'bomb') {
+                  triggerBombExplosion(b);
+                } else {
+                  b.hp--;
+                  if (b.hp <= 0) {
+                    b.destroyed = true;
+                    destroyedThisStage++;
+                    saveData.stats.totalBlocksDestroyed++;
+                    score += b.type === 'hard' ? 300 : 100;
+                    audio.play('starHit');
+                    spawnItem(b.cx, b.cy);
+                  } else {
+                    score += 50;
+                    audio.play('hardHit');
+                  }
+                }
+                continue;
+              }
+
+              // Normal reflection
               bx += col.nx * (col.pen + 0.5);
               by += col.ny * (col.pen + 0.5);
               const dot = ball.vx * col.nx + ball.vy * col.ny;
@@ -1406,17 +1720,21 @@
                 ball.vx /= mag;
                 ball.vy /= mag;
               }
-              b.hp--;
-              if (b.hp <= 0) {
-                b.destroyed = true;
-                destroyedThisStage++;
-                saveData.stats.totalBlocksDestroyed++;
-                score += b.type === 'hard' ? 300 : 100;
-                audio.play(b.type === 'hard' ? 'hardBreak' : 'blockBreak');
-                spawnItem(b.cx, b.cy);
+              if (b.type === 'bomb') {
+                triggerBombExplosion(b);
               } else {
-                score += 50;
-                audio.play('hardHit');
+                b.hp--;
+                if (b.hp <= 0) {
+                  b.destroyed = true;
+                  destroyedThisStage++;
+                  saveData.stats.totalBlocksDestroyed++;
+                  score += b.type === 'hard' ? 300 : 100;
+                  audio.play(b.type === 'hard' ? 'hardBreak' : 'blockBreak');
+                  spawnItem(b.cx, b.cy);
+                } else {
+                  score += 50;
+                  audio.play('hardHit');
+                }
               }
               break;
             }
@@ -1568,7 +1886,31 @@
             ctx.stroke();
             ctx.fillStyle = 'rgba(255,255,255,0.16)';
             ctx.fillRect(x + 2, y + 2, rect.w - 4, Math.max(2, rect.h * 0.28));
+            if (b.type === 'bomb') {
+              ctx.fillStyle = '#ffffff';
+              ctx.font = `${Math.max(12, Math.min(rect.w, rect.h) * 0.72)}px sans-serif`;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText('🧨', 0, 1);
+            }
           }
+          ctx.restore();
+        }
+
+        // Draw explosion effects
+        for (const ex of explosions) {
+          const p = ex.elapsed / ex.duration;
+          const exX = ex.cx * w;
+          const exY = ex.cy * h;
+          const maxR = Math.min(w, h) * 0.22;
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(exX, exY, maxR * p, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(251, 146, 60, ${(1 - p) * 0.55})`;
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = `rgba(254, 240, 138, ${1 - p})`;
+          ctx.stroke();
           ctx.restore();
         }
 
@@ -1577,6 +1919,10 @@
           const iy = it.y * h;
           const ir = Math.max(12, Math.min(w, h) * 0.032);
           ctx.save();
+          if (it.type === 'starPower') {
+            ctx.shadowColor = '#facc15';
+            ctx.shadowBlur = 14;
+          }
           ctx.beginPath();
           ctx.arc(ix, iy, ir, 0, Math.PI * 2);
           ctx.fillStyle = it.color;
@@ -1584,8 +1930,9 @@
           ctx.lineWidth = 2;
           ctx.strokeStyle = '#ffffff';
           ctx.stroke();
-          ctx.fillStyle = '#ffffff';
-          ctx.font = `bold ${Math.max(9, ir * 0.55)}px sans-serif`;
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = it.type === 'starPower' ? '#0f172a' : '#ffffff';
+          ctx.font = `bold ${it.type === 'starPower' ? Math.max(13, ir * 0.9) : Math.max(9, ir * 0.55)}px sans-serif`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText(it.label, ix, iy);
@@ -1633,6 +1980,17 @@
         const bx = ball.x * w;
         const by = ball.y * h;
         const r = getBallRadiusPx();
+        if (activeEffects.starPower > 0) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(bx, by, r * 1.9, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(250, 204, 21, 0.28)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(254, 240, 138, 0.9)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.restore();
+        }
         drawBallGraphic(ctx, bx, by, r);
       }
 
@@ -1680,6 +2038,7 @@
 
         const effEl = document.getElementById('hud-active-effects');
         const tags = [];
+        if (activeEffects.starPower > 0) tags.push(`<span class="px-1.5 py-0.5 rounded bg-yellow-400/35 text-yellow-100 font-bold">STAR POWER ${activeEffects.starPower.toFixed(1).padStart(4, '0')}s</span>`);
         if (activeEffects.paddleExpand > 0) tags.push(`<span class="px-1.5 py-0.5 rounded bg-emerald-500/30 text-emerald-200">拡${Math.ceil(activeEffects.paddleExpand)}s</span>`);
         if (activeEffects.paddleShrink > 0) tags.push(`<span class="px-1.5 py-0.5 rounded bg-rose-500/30 text-rose-200">縮${Math.ceil(activeEffects.paddleShrink)}s</span>`);
         if (activeEffects.speed4x > 0) tags.push(`<span class="px-1.5 py-0.5 rounded bg-red-500/40 text-red-100">4x ${Math.ceil(activeEffects.speed4x)}s</span>`);
